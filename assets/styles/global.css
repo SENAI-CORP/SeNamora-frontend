@@ -1,0 +1,120 @@
+/* ==========================================================
+   global.css - variáveis, reset e base do SeNamora
+   (carregue antes do style.css)
+   ========================================================== */
+
+/* ---------- Variáveis de design ---------- */
+:root {
+  /* Neutros */
+  --color-branco-000: #ffffff;
+  --color-cinza-100: #fff8f5;   /* fundo das telas */
+  --color-cinza-200: #faf2ef;   /* campos e cards cinza */
+  --color-cinza-chip: #f0e6e3;  /* chips e abas */
+  --color-cinza-off: #e6dcd9;   /* toggle desligado e bordas */
+  --color-cinza-texto: #916f6b; /* textos secundários */
+  --color-pretinho-700: #5c403c;
+  --color-preto-800: #1e1b19;
+
+  /* Vermelhos e rosas (marca) */
+  --color-sangue-600: #b70011;
+  --color-vermelho-500: #d62839;
+  --color-vermelhinho-400: #e5383b;
+  --color-vermelho-300: #ffdad8;
+  --color-rosa-claro: #ffe9e6;
+
+  /* Estado */
+  --color-online: #16a34a;
+
+  /* Tipografia */
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --fonte-texto: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Formas e sombras */
+  --raio-card: 16px;
+  --raio-pill: 999px;
+  --sombra-card: 0 2px 8px rgba(92, 64, 60, 0.08);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-cinza-chip);
+  color: var(--color-preto-800);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input:focus {
+  outline: none;
+}
+
+/* ---------- Utilitários ---------- */
+.pequeno {
+  font-size: 13px;
+}
+
+.cinza {
+  color: var(--color-cinza-texto);
+}
+
+.vermelho {
+  color: var(--color-sangue-600);
+}
+
+.negrito {
+  font-weight: 700;
+}
+
+.maiusculo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

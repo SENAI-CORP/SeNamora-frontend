@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeNamora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/global.css" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+</head>
+
+<body>
+  <main>
+    <div class="app-shell">
+
+      <!-- TELA 1: CADASTRO -->
+      <section class="tela tela-ativa" id="tela-cadastro" style="padding-bottom: 32px;">
+        <header class="topo topo-logo">
+          <img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />
+        </header>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Como podemos te chamar?</h3>
+          <p class="pequeno cinza">Esse será o nome exibido no seu perfil.</p>
+          <span class="campo"><input class="entrada" id="cadastro-nome" type="text" value="Jason Duval" placeholder="Seu nome" /></span>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Quando você nasceu?</h3>
+          <p class="pequeno cinza">Conexões autênticas celebram todas as fases da vida.</p>
+          <div class="data-campos">
+            <div class="campo"><span class="campo-rotulo">Dia</span><input class="entrada" type="text" value="06" maxlength="2" inputmode="numeric" /></div>
+            <div class="campo"><span class="campo-rotulo">Mês</span><input class="entrada" type="text" value="07" maxlength="2" inputmode="numeric" /></div>
+            <div class="campo"><span class="campo-rotulo">Ano</span><input class="entrada" id="cadastro-ano" type="text" value="2000" maxlength="4" inputmode="numeric" /></div>
+          </div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Qual é o seu gênero?</h3>
+          <p class="pequeno cinza">Como você se identifica.</p>
+          <div class="opcoes">
+            <div class="opcao ativa"><img src="assets/images/homem.svg" alt="" /><span>Homem</span></div>
+            <div class="opcao"><img src="assets/images/mulher.svg" alt="" /><span>Mulher</span></div>
+            <div class="opcao"><img src="assets/images/nao-binario.svg" alt="" /><span>Não-binário</span></div>
+            <div class="opcao"><img src="assets/images/outro.svg" alt="" /><span>Outro</span></div>
+          </div>
+          <span class="campo-rotulo">Especifique seu gênero <span class="opcional flutua-direita">Opcional</span></span>
+          <div class="campo"><input class="entrada" type="text" placeholder="Ex.: gênero fluido, agênero" /></div>
+          <div class="linha-toggle">
+            <img class="icone" src="assets/images/olho.svg" alt="" />
+            <p class="texto">Mostrar gênero no meu perfil</p>
+            <span class="toggle ligado"><span class="bolinha"></span></span>
+          </div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Qual é a sua orientação sexual? <span class="opcional">Opcional</span></h3>
+          <p class="pequeno cinza">Compartilhe como você se identifica para afinidades mais autênticas.</p>
+          <span class="campo-rotulo">Sua Orientação</span>
+          <div class="campo"><input class="entrada" type="text" placeholder="Ex.: Heterossexual, Lésbica, Bissexual, Pansexual" /></div>
+          <div class="linha-toggle">
+            <img class="icone" src="assets/images/olho.svg" alt="" />
+            <p class="texto">Mostrar orientação no meu perfil</p>
+            <span class="toggle ligado"><span class="bolinha"></span></span>
+          </div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Quais são seus pronomes? <span class="opcional">Opcional</span></h3>
+          <p class="pequeno cinza">Como você prefere ser tratado(a/e).</p>
+          <span class="campo-rotulo">Personalize seus pronomes</span>
+          <div class="campo"><input class="entrada" type="text" placeholder="Ex.: ela/dela, ele/dele" /></div>
+          <div class="linha-toggle">
+            <img class="icone" src="assets/images/olho.svg" alt="" />
+            <p class="texto">Mostrar pronomes no meu perfil</p>
+            <span class="toggle ligado"><span class="bolinha"></span></span>
+          </div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo"><img class="icone" src="assets/images/maleta.svg" alt="" /> Vínculo Institucional</h3>
+          <p class="pequeno cinza">Para garantir uma comunidade segura e autêntica de alunos, ex-alunos e colaboradores.</p>
+          <span class="campo-rotulo">E-mail Institucional SENAI <span class="obrigatorio flutua-direita">Obrigatório</span></span>
+          <div class="campo"><img src="assets/images/email.svg" alt="" /><input class="entrada" id="cadastro-email" type="email" value="jason@senaisp.edu.br" /></div>
+          <span class="campo-rotulo">Sua Unidade / Campus SENAI <span class="obrigatorio flutua-direita">Obrigatório</span></span>
+          <div class="campo"><img src="assets/images/local.svg" alt="" /><input class="entrada" id="cadastro-unidade" type="text" value="SENAI Paulo Ernesto Tolle" /></div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Quem você deseja conhecer?</h3>
+          <p class="pequeno cinza">Personalize a sintonia dos seus encontros.</p>
+          <div class="opcoes">
+            <div class="opcao ativa"><img src="assets/images/mulher.svg" alt="" /><span>Mulheres</span></div>
+            <div class="opcao"><img src="assets/images/homem.svg" alt="" /><span>Homens</span></div>
+            <div class="opcao"><img src="assets/images/nao-binario.svg" alt="" /><span>Não-binário</span></div>
+            <div class="opcao"><img src="assets/images/outro.svg" alt="" /><span>Outros</span></div>
+            <div class="opcao"><img src="assets/images/todos.svg" alt="" /><span>Todos</span></div>
+          </div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Seus Encantos &amp; Interesses</h3>
+          <p class="pequeno cinza">Escolha assuntos para conversas apaixonantes.</p>
+          <span class="campo-rotulo">Adicionar outro interesse</span>
+          <div class="campo"><img src="assets/images/edit.svg" alt="" /><input class="entrada" id="input-novo-hobby" type="text" placeholder="Ex.: Literatura, Jogos, Esportes" /></div>
+          <div class="chips" id="lista-hobbies-cadastro">
+            <span class="chip chip-rosa remover-chip">Pesca ✕</span>
+            <span class="chip chip-rosa remover-chip">Mecatrônica ✕</span>
+          </div>
+        </div>
+
+        <div class="card pergunta">
+          <h3 class="titulo">Suas Melhores Lembranças</h3>
+          <p class="pequeno cinza">Mostre seu sorriso autêntico e seus momentos favoritos.</p>
+          <div class="slot-foto" id="slot-foto-cadastro">
+            <div class="mais"><img src="assets/images/mais.svg" alt="" /></div>
+            <span>Adicionar foto</span>
+            <span class="cinza">Espaço 3</span>
+          </div>
+          <input id="input-foto-cadastro" type="file" accept="image/*" hidden />
+        </div>
+
+        <a class="botao-principal" id="btn-salvar-cadastro" href="#">
+          <span>Continuar</span>
+          <img src="assets/images/seta_voltar.svg" alt="" style="transform: rotate(180deg); filter: brightness(0) invert(1);" />
+        </a>
+
+        <p class="rodape-texto">
+          Ao prosseguir, você concorda com nossos <a class="link-vermelho" data-destino="tela-termos" href="#">Termos de Uso</a> e confirma que leu nossa <a class="link-vermelho" data-destino="tela-termos" href="#">Política de Privacidade</a>.
+        </p>
+      </section>
+
+      <!-- TELA 2: DESCOBRIR -->
+      <section class="tela" id="tela-descobrir">
+        <header class="topo topo-logo">
+          <img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />
+          <a data-destino="tela-perfil" href="#"><img class="avatar-mini" src="assets/images/perfil.svg" alt="Seu perfil" /></a>
+        </header>
+
+        <nav class="filtros">
+          <a class="chip" data-destino="tela-perfil" href="#"><img src="assets/images/filtro.svg" alt="" /><span id="descobrir-campus">Unidade Santo Amaro · SENAI</span></a>
+          <a class="chip chip-rosa" data-destino="tela-vinculo" href="#"><span class="ponto"></span><span>Comunidade SENAI Verificada</span></a>
+        </nav>
+
+        <div class="card-perfil">
+          <div class="foto-perfil">
+            <img class="foto" id="descobrir-foto" src="assets/images/shelby.jpg" alt="Shelby Wellinder" />
+            <div class="info">
+              <h3 class="nome" id="descobrir-nome">Shelby Wellinder, 25</h3>
+              <div class="linha"><img class="icone" src="assets/images/maleta.svg" alt="" style="filter: brightness(0) invert(1);" /><span id="descobrir-profissao">Projetista Industrial</span></div>
+              <div class="chip chip-vermelho"><img src="assets/images/email.svg" alt="" /><span id="descobrir-curso">SENAI Paulo Ernesto Tolle • Mecatrônica</span></div>
+              <p class="pequeno" id="descobrir-local">Na mesma unidade · Santo Amaro, SP</p>
+            </div>
+          </div>
+          <div class="tags chips" id="descobrir-tags"></div>
+        </div>
+
+        <nav class="acoes">
+          <a class="acao" id="btn-voltar-perfil" href="#"><img src="assets/images/recarregar.svg" alt="Voltar" /></a>
+          <a class="acao" id="btn-passar" href="#"><img src="assets/images/recusar.svg" alt="Passar" /></a>
+          <a class="acao" id="btn-superlike" href="#"><img src="assets/images/estrela.svg" alt="Super curtida" /></a>
+          <a class="acao grande" id="btn-curtir" href="#"><img src="assets/images/coracao.svg" alt="Curtir" style="filter: brightness(0) invert(1);" /></a>
+        </nav>
+      </section>
+
+      <!-- TELA 3: MURAL / CORREIO ELEGANTE -->
+      <section class="tela" id="tela-mural">
+        <header class="topo topo-logo">
+          <img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />
+          <a data-destino="tela-perfil" href="#"><img class="avatar-mini" src="assets/images/perfil.svg" alt="Seu perfil" /></a>
+        </header>
+
+        <div class="secao-rotulo">
+          <h1 class="titulo-conversas">Correio Elegante</h1>
+          <span class="chip chip-rosa">Unidade Santo Amaro</span>
+        </div>
+
+        <form class="card" id="form-novo-recado">
+          <span class="campo-rotulo">Enviar um recado anônimo na unidade</span>
+          <div class="campo"><img src="assets/images/edit.svg" alt="" /><input class="entrada" id="input-recado-mural" type="text" placeholder="Ex.: Para a menina de moletom vermelho do bloco B..." /></div>
+          <div class="linha" style="justify-content: space-between;">
+            <span class="pequeno cinza">🕵️ Postagem anônima verificada</span>
+            <button class="botao-pequeno" type="submit">Enviar 💌</button>
+          </div>
+        </form>
+
+        <div class="lista-coluna" id="lista-recados-mural"></div>
+      </section>
+
+      <!-- TELA 4: CONVERSAS -->
+      <section class="tela" id="tela-conversas">
+        <header class="topo topo-logo">
+          <img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />
+          <a data-destino="tela-perfil" href="#"><img class="avatar-mini" src="assets/images/perfil.svg" alt="Seu perfil" /></a>
+        </header>
+
+        <div class="secao-rotulo">
+          <h1 class="titulo-conversas">Conversas</h1>
+          <p class="pequeno cinza" id="contador-nao-lidas">2 não lidas</p>
+        </div>
+
+        <div class="lista-coluna" id="lista-conversas"></div>
+      </section>
+
+      <!-- TELA 5: CHAT INDIVIDUAL -->
+      <section class="tela" id="tela-chat">
+        <header class="topo">
+          <a class="botao-voltar" data-destino="tela-conversas" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
+          <img class="avatar-mini" id="chat-avatar" src="assets/images/mandy-perfil.svg" alt="Avatar" />
+          <div class="texto">
+            <h2 id="chat-nome">Mandy Russel</h2>
+            <p class="online">Conectada agora</p>
+          </div>
+          <img class="icone" src="assets/images/telefone.svg" alt="Ligar" />
+          <img class="icone" src="assets/images/video.svg" alt="Vídeo" />
+          <img class="icone" src="assets/images/mais.svg" alt="Mais" />
+        </header>
+
+        <div class="lista-coluna" id="chat-mensagens" style="padding-bottom: 64px; overflow-y: auto; max-height: 540px;"></div>
+
+        <form class="barra-mensagem" id="form-chat">
+          <div class="campo"><input class="entrada" id="input-mensagem" type="text" placeholder="Digite uma mensagem" /></div>
+          <button class="botao-redondo botao-enviar" type="submit">➤</button>
+        </form>
+      </section>
+
+      <!-- TELA 6: PERFIL -->
+      <section class="tela" id="tela-perfil">
+        <header class="topo topo-logo">
+          <img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />
+          <a data-destino="tela-cadastro" href="#"><img class="icone" src="assets/images/edit.svg" alt="Editar perfil" /></a>
+        </header>
+
+        <header class="card perfil-topo sem-fundo">
+          <div class="foto-perfil-grande">
+            <img class="foto" id="perfil-foto-principal" src="assets/images/jason.jpeg" alt="Jason Duval" />
+            <a class="camera" data-destino="tela-cadastro" href="#"><img src="assets/images/edit.svg" alt="" style="filter: brightness(0) invert(1);" /></a>
+          </div>
+          <h2 id="perfil-nome">Jason Duval, 26</h2>
+          <p class="pequeno cinza">Jardim Aracati, São Paulo • Empresário e Modelo</p>
+          <div class="chip chip-rosa" data-destino="tela-vinculo"><img src="assets/images/email.svg" alt="" /><span id="perfil-campus">SENAI • Aluno de Mecatrônica (Paulo Ernesto Tolle)</span></div>
+        </header>
+
+        <ul class="estatisticas">
+          <li class="estatistica" data-destino="tela-conversas">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="#b31217" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="#ffdad8" /></svg>
+            <span class="numero">42</span><span class="rotulo">Conexões</span>
+          </li>
+          <li class="estatistica"><img class="icone" src="assets/images/matches.svg" alt="" /><span class="numero" id="stat-curtidas">128</span><span class="rotulo">Curtidas</span></li>
+          <li class="estatistica"><img class="icone" src="assets/images/estrela.svg" alt="" /><span class="numero" id="stat-superlikes">8</span><span class="rotulo">Super Curtidas</span></li>
+        </ul>
+
+        <ul class="card">
+          <li class="secao-titulo"><div class="linha"><img class="icone" src="assets/images/filtro.svg" alt="" /><h2>Preferências de Descoberta</h2></div></li>
+          <li class="linha"><div class="textos"><h3 class="nome">Faixa Etária</h3><p class="desc">Mostrando pessoas de 22 até a idade ajustada.</p></div><span class="vermelho negrito">22 - 35 anos</span></li>
+          <li class="linha"><div class="textos"><h3 class="nome">Mostrar meu perfil no aplicativo</h3><p class="desc">Ao desativar, apenas suas conexões verão você</p></div><span class="toggle ligado"><span class="bolinha"></span></span></li>
+          <li class="divisor"></li>
+          <li class="linha"><div class="textos"><h3 class="nome">Foco Unidade SENAI <span class="chip chip-rosa">REDE SENAI</span></h3><p class="desc">Priorizar conexões do SENAI Suíço-Brasileiro e polos próximos</p></div><span class="toggle ligado"><span class="bolinha"></span></span></li>
+        </ul>
+
+        <ul class="card">
+          <li class="secao-titulo"><div class="linha"><img class="icone" src="assets/images/cracha.svg" alt="" /><h2>Segurança e Privacidade</h2></div></li>
+          <li class="linha"><div class="textos"><h3 class="nome">Modo privado</h3><p class="desc">Apenas perfis que você curtiu poderão te ver</p></div><span class="toggle"><span class="bolinha"></span></span></li>
+          <li class="linha" data-destino="tela-bloqueados"><div class="icone-redondo apagado"><img src="assets/images/recusar.svg" alt="" /></div><div class="textos"><h3 class="nome">Contatos Bloqueados</h3><p class="desc cinza" id="resumo-bloqueados">3 contatos da agenda ocultos</p></div><span class="seta">›</span></li>
+          <li class="linha" data-destino="tela-vinculo"><div class="icone-redondo"><img src="assets/images/cracha.svg" alt="" /></div><div class="textos"><h3 class="nome">Vínculo SENAI Verificado</h3><p class="desc vermelho negrito">RA/Matrícula ativa na Unidade Santo Amaro</p></div><span class="seta">›</span></li>
+        </ul>
+
+        <ul class="card">
+          <li class="secao-titulo"><div class="linha"><img class="icone" src="assets/images/mais.svg" alt="" /><h2>Conta e Suporte</h2></div></li>
+          <li class="linha" data-destino="tela-notificacoes"><img class="icone" src="assets/images/coracao.svg" alt="" /><div class="textos"><h3 class="nome">Preferências de Notificação</h3></div><span class="seta">›</span></li>
+          <li class="linha" data-destino="tela-cadastro"><img class="icone" src="assets/images/email.svg" alt="" /><div class="textos"><h3 class="nome">E-mail e Telefone</h3></div><p class="pequeno cinza" id="perfil-email">jason@senaisp.edu.br</p></li>
+          <li class="linha" data-destino="tela-ajuda"><img class="icone" src="assets/images/olho.svg" alt="" /><div class="textos"><h3 class="nome">Central de Ajuda e Diretrizes</h3></div><span class="seta">›</span></li>
+          <li class="linha" data-destino="tela-termos"><img class="icone" src="assets/images/cracha.svg" alt="" /><div class="textos"><h3 class="nome">Termos e Privacidade</h3></div><span class="seta">›</span></li>
+        </ul>
+
+        <a class="botao-sair" data-destino="tela-cadastro" href="#"><span>Sair da conta</span></a>
+      </section>
+
+      <!-- TELA 7: VÍNCULO SENAI -->
+      <section class="tela" id="tela-vinculo">
+        <header class="topo">
+          <a class="botao-voltar" data-destino="tela-perfil" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
+          <h2>Vínculo SENAI Verificado</h2>
+        </header>
+
+        <div class="card credencial">
+          <div class="selo"><img src="assets/images/cracha.svg" alt="" /></div>
+          <span class="pill-status">● VÍNCULO ATIVO E VERIFICADO</span>
+          <h3 class="card-titulo">Credencial Estudantil</h3>
+          <p class="pequeno cinza">Sua matrícula está confirmada e visível para conexões reais no Senamora.</p>
+        </div>
+
+        <div class="card">
+          <div class="secao-rotulo"><span class="maiusculo">Detalhes da matrícula</span><span class="maiusculo vermelho">SENAI-SP</span></div>
+          <div class="campo"><img src="assets/images/perfil1.svg" alt="" /><div><span class="campo-rotulo">Nome Completo</span><span class="campo-valor" id="vinculo-nome">Jason Duval</span></div></div>
+          <div class="campo-duplo">
+            <div class="campo"><span class="campo-rotulo">RA / Matrícula</span><span class="campo-valor">20240891-SP</span></div>
+            <div class="campo"><span class="campo-rotulo">Validade</span><span class="campo-valor">Dezembro/2026</span></div>
+          </div>
+          <div class="campo"><img src="assets/images/maleta.svg" alt="" /><div><span class="campo-rotulo">Curso</span><span class="campo-valor">Técnico em Mecatrônica</span></div></div>
+          <div class="campo"><img src="assets/images/local.svg" alt="" /><div><span class="campo-rotulo">Unidade</span><span class="campo-valor" id="vinculo-unidade">SENAI Paulo Ernesto Tolle - Santo Amaro</span></div></div>
+        </div>
+
+        <a class="botao-principal" id="btn-atualizar-comprovante" href="#"><span>Atualizar comprovante de matrícula</span></a>
+        <p class="link-central"><a data-destino="tela-ajuda" href="#">Precisa corrigir seus dados?</a></p>
+      </section>
+
+      <!-- TELA 8: NOTIFICAÇÕES -->
+      <section class="tela" id="tela-notificacoes">
+        <header class="topo">
+          <a class="botao-voltar" data-destino="tela-perfil" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
+          <div class="texto"><h2>Preferências de Notificação</h2><p class="subtitulo">Escolha como e quando quer receber novidades</p></div>
+        </header>
+        <div class="lista-coluna" id="lista-notificacoes"></div>
+        <p class="rodape-texto">Suas preferências são salvas automaticamente e podem ser ajustadas a qualquer momento.</p>
+      </section>
+
+      <!-- TELA 9: BLOQUEADOS -->
+      <section class="tela" id="tela-bloqueados">
+        <header class="topo">
+          <a class="botao-voltar" data-destino="tela-perfil" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
+          <h2>Contatos Bloqueados</h2>
+        </header>
+        <div class="campo campo-pesquisa"><img src="assets/images/filtro.svg" alt="" /><input class="entrada" id="busca-bloqueados" type="search" placeholder="Pesquisar contatos da agenda ou bloqueados" /></div>
+        <div class="aviso"><img class="icone" src="assets/images/olho.svg" alt="" /><span>Contatos bloqueados não podem ver seu perfil, encontrar você no Descobrir nem enviar mensagens.</span></div>
+        <ul class="lista-coluna" id="lista-bloqueados"></ul>
+      </section>
+
+      <!-- TELA 10: TERMOS E PRIVACIDADE -->
+      <section class="tela" id="tela-termos">
+        <header class="topo">
+          <a class="botao-voltar" data-destino="tela-perfil" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
+          <h2>Termos e Privacidade</h2>
+        </header>
+
+        <nav class="abas abas-termos">
+          <a class="aba ativa" data-aba-alvo="conteudo-termos" href="#">Termos de Uso</a>
+          <a class="aba" data-aba-alvo="conteudo-privacidade" href="#">Política de Privacidade</a>
+        </nav>
+
+        <ul class="lista-coluna" id="conteudo-termos">
+          <li class="card termo"><div class="titulo-termo"><img class="icone" src="assets/images/email.svg" alt="" /><h2>1. Elegibilidade e Vínculo SENAI</h2></div><p class="texto">O Senamora é uma comunidade exclusiva para estudantes, ex-alunos e colaboradores vinculados às unidades do SENAI. Exigimos a verificação periódica do vínculo institucional através do e-mail acadêmico ou matrícula ativa.</p></li>
+          <li class="card termo"><div class="titulo-termo"><img class="icone" src="assets/images/cracha.svg" alt="" /><h2>2. Privacidade e Dados (LGPD)</h2></div><p class="texto">Seus dados pessoais são tratados em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), coletando apenas o necessário para sugerir conexões compatíveis.</p></li>
+          <li class="card termo"><div class="titulo-termo"><img class="icone" src="assets/images/matches.svg" alt="" /><h2>3. Conduta na Comunidade</h2></div><p class="texto">Valorizamos conexões genuínas e respeito mútuo. Não toleramos assédio, discursos de ódio ou perfis falsos.</p></li>
+        </ul>
+
+        <ul class="lista-coluna" id="conteudo-privacidade" style="display: none;">
+          <li class="card termo"><div class="titulo-termo"><img class="icone" src="assets/images/local.svg" alt="" /><h2>1. Localização e Unidade</h2></div><p class="texto">Utilizamos sua localização aproximada e a unidade selecionada para exibir pessoas próximas. Sua localização exata nunca é exibida para outros usuários.</p></li>
+          <li class="card termo"><div class="titulo-termo"><img class="icone" src="assets/images/cracha.svg" alt="" /><h2>2. Armazenamento e Exclusão</h2></div><p class="texto">Você pode solicitar a exportação ou exclusão definitiva da sua conta e histórico de conversas a qualquer momento.</p></li>
+        </ul>
+      </section>
+
+      <!-- TELA 11: CENTRAL DE AJUDA -->
+      <section class="tela" id="tela-ajuda">
+        <header class="topo">
+          <a class="botao-voltar" data-destino="tela-perfil" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
+          <div class="texto"><h2>Central de Ajuda e Diretrizes</h2><p class="subtitulo">Cuidado, segurança e suporte para você</p></div>
+        </header>
+
+        <div class="campo campo-pesquisa"><img src="assets/images/filtro.svg" alt="" /><input class="entrada" id="busca-ajuda" type="search" placeholder="Como podemos ajudar?" /></div>
+        <div class="secao-titulo"><h2>Tópicos Populares</h2><span class="maiusculo vermelho">4 guias</span></div>
+        <ul class="lista-coluna" id="lista-guias"></ul>
+
+        <div class="secao-titulo"><h2>Diretrizes da Comunidade</h2></div>
+        <ul class="card card-cinza">
+          <li class="diretriz"><img class="icone" src="assets/images/coracao.svg" alt="" /><div><h3 class="nome">Respeito em primeiro lugar</h3><p class="desc">Tratamos todos com gentileza. Assédio ou discriminação resultam em banimento imediato.</p></div></li>
+          <li class="diretriz"><img class="icone" src="assets/images/matches.svg" alt="" /><div><h3 class="nome">Consentimento sempre</h3><p class="desc">Respeite os limites e o ritmo de cada pessoa. Não compartilhe fotos ou conversas privadas.</p></div></li>
+          <li class="diretriz"><img class="icone" src="assets/images/email.svg" alt="" /><div><h3 class="nome">Exclusivo para membros SENAI</h3><p class="desc">Espaço seguro dedicado a estudantes, docentes e colaboradores com vínculo ativo.</p></div></li>
+        </ul>
+      </section>
+
+      <!-- MENU INFERIOR ÚNICO -->
+      <nav class="menu-inferior" id="menu-inferior" style="display: none;">
+        <ul>
+          <li><a data-destino="tela-descobrir" data-aba="tela-descobrir" href="#"><img src="assets/images/descobrir.svg" alt="" /><span>Descobrir</span></a></li>
+          <li>
+            <a data-destino="tela-mural" data-aba="tela-mural" href="#">
+              <svg class="icone-menu-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+              <span>Mural</span>
+            </a>
+          </li>
+          <li><a data-destino="tela-conversas" data-aba="tela-conversas" href="#"><img src="assets/images/conversas.svg" alt="" /><span>Conversas</span></a></li>
+          <li><a data-destino="tela-perfil" data-aba="tela-perfil" href="#"><img src="assets/images/perfil1.svg" alt="" /><span>Perfil</span></a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </main>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
