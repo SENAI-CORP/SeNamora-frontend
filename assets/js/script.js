@@ -1,13 +1,9 @@
-/* ==========================================================================
-   script.js — Interatividade e Renderização Dinâmica do SeNamora
-   ========================================================================== */
+
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-// ==========================================================================
-// 1. DADOS DO APLICATIVO
-// ==========================================================================
+
 
 const perfisDescobrir = [
   {
@@ -252,9 +248,7 @@ const guiasAjuda = [
   },
 ];
 
-// ==========================================================================
-// 2. CARREGAMENTO INTELIGENTE DE FOTOS (TESTA .jpg, .jpeg, .png, .svg)
-// ==========================================================================
+
 
 function definirFotoSegura(imgEl, nomeBase) {
   const exts = ["jpg", "jpeg", "png", "svg"];
@@ -270,9 +264,7 @@ function definirFotoSegura(imgEl, nomeBase) {
   imgEl.src = `assets/images/${nomeBase}.${exts[0]}`;
 }
 
-// ==========================================================================
-// 3. RENDERIZAÇÃO DAS LISTAS
-// ==========================================================================
+
 
 function criarCardRecado({ tag, tipoChip, tempo, texto, autor, likes }) {
   return `
@@ -353,9 +345,7 @@ $("#lista-guias").innerHTML = guiasAjuda
   )
   .join("");
 
-// ==========================================================================
-// 4. NAVEGAÇÃO ENTRE TELAS E MENU INFERIOR ÚNICO
-// ==========================================================================
+
 
 const mapaAbas = {
   "tela-descobrir": "tela-descobrir",
@@ -386,9 +376,7 @@ function abrirTela(idTela) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ==========================================================================
-// 5. DESCOBRIR & CHAT
-// ==========================================================================
+
 
 let indicePerfil = 0;
 let chatAtivoId = "mandy";
@@ -424,9 +412,7 @@ function renderizarChat() {
   box.scrollTop = box.scrollHeight;
 }
 
-// ==========================================================================
-// 6. EVENTOS CENTRALIZADOS (DELEGAÇÃO)
-// ==========================================================================
+
 
 document.addEventListener("click", (e) => {
   const destinoEl = e.target.closest("[data-destino]");
