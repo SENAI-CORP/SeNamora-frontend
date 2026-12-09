@@ -14,104 +14,130 @@
   <main>
     <div class="app-shell">
 
-      <!-- tela cadastro -->
-      <section class="tela tela-ativa" id="tela-cadastro" data-topo="logo" style="padding-bottom:32px">
-        <div class="card pergunta">
-          <h3 class="titulo">Como podemos te chamar?</h3>
-          <p class="pequeno cinza">Esse será o nome exibido no seu perfil.</p>
-          <span class="campo"><input class="entrada" id="cadastro-nome" type="text" value="Jason Duval" placeholder="Seu nome" /></span>
-        </div>
+      <section class="tela tela-ativa" id="tela-cadastro" style="padding-bottom:32px">
+        <header class="topo topo-logo">
+          <img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />
+          <a class="chip-login" id="toggle-modo-login" href="#">
+            <span id="texto-modo-login">Já tem conta? Entrar</span>
+          </a>
+        </header>
 
-        <div class="card pergunta">
-          <h3 class="titulo">Quando você nasceu?</h3>
-          <p class="pequeno cinza">Conexões autênticas celebram todas as fases da vida.</p>
-          <div class="data-campos">
-            <div class="campo"><span class="campo-rotulo">Dia</span><input class="entrada" type="text" value="06" maxlength="2" inputmode="numeric" /></div>
-            <div class="campo"><span class="campo-rotulo">Mês</span><input class="entrada" type="text" value="07" maxlength="2" inputmode="numeric" /></div>
-            <div class="campo"><span class="campo-rotulo">Ano</span><input class="entrada" id="cadastro-ano" type="text" value="2000" maxlength="4" inputmode="numeric" /></div>
+        <h2 class="titulo-sessao-cadastro" id="titulo-cadastro-principal">Crie sua Conta</h2>
+
+        <div class="card pergunta secao-foto-cadastro">
+          <div class="foto-cadastro-container">
+            <div class="circulo-foto-cadastro" id="preview-foto-cadastro">
+              <img src="assets/images/perfil.svg" id="img-preview-cadastro" alt="Foto" />
+              <div class="botao-trocar-foto">📷</div>
+            </div>
           </div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo">Qual é o seu gênero?</h3>
-          <p class="pequeno cinza">Como você se identifica.</p>
-          <div class="opcoes">
-            <div class="opcao ativa"><img src="assets/images/homem.svg" alt="" /><span>Homem</span></div>
-            <div class="opcao"><img src="assets/images/mulher.svg" alt="" /><span>Mulher</span></div>
-            <div class="opcao"><img src="assets/images/nao-binario.svg" alt="" /><span>Não-binário</span></div>
-            <div class="opcao"><img src="assets/images/outro.svg" alt="" /><span>Outro</span></div>
-          </div>
-          <span class="campo-rotulo">Especifique seu gênero <span class="opcional flutua-direita">Opcional</span></span>
-          <div class="campo"><input class="entrada" type="text" placeholder="Ex.: gênero fluido, agênero" /></div>
-          <div class="linha-toggle"><img class="icone" src="assets/images/olho.svg" alt="" /><p class="texto">Mostrar gênero no meu perfil</p><span class="toggle ligado"><span class="bolinha"></span></span></div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo">Qual é a sua orientação sexual? <span class="opcional">Opcional</span></h3>
-          <p class="pequeno cinza">Compartilhe como você se identifica para afinidades mais autênticas.</p>
-          <span class="campo-rotulo">Sua Orientação</span>
-          <div class="campo"><input class="entrada" type="text" placeholder="Ex.: Heterossexual, Lésbica, Bissexual, Pansexual" /></div>
-          <div class="linha-toggle"><img class="icone" src="assets/images/olho.svg" alt="" /><p class="texto">Mostrar orientação no meu perfil</p><span class="toggle ligado"><span class="bolinha"></span></span></div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo">Quais são seus pronomes? <span class="opcional">Opcional</span></h3>
-          <p class="pequeno cinza">Como você prefere ser tratado(a/e).</p>
-          <span class="campo-rotulo">Personalize seus pronomes</span>
-          <div class="campo"><input class="entrada" type="text" placeholder="Ex.: ela/dela, ele/dele" /></div>
-          <div class="linha-toggle"><img class="icone" src="assets/images/olho.svg" alt="" /><p class="texto">Mostrar pronomes no meu perfil</p><span class="toggle ligado"><span class="bolinha"></span></span></div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo"><img class="icone" src="assets/images/maleta.svg" alt="" /> Vínculo Institucional</h3>
-          <p class="pequeno cinza">Para garantir uma comunidade segura e autêntica de alunos, ex-alunos e colaboradores.</p>
-          <span class="campo-rotulo">E-mail Institucional SENAI <span class="obrigatorio flutua-direita">Obrigatório</span></span>
-          <div class="campo"><img src="assets/images/email.svg" alt="" /><input class="entrada" id="cadastro-email" type="email" value="jason@senaisp.edu.br" /></div>
-          <span class="campo-rotulo">Sua Unidade / Campus SENAI <span class="obrigatorio flutua-direita">Obrigatório</span></span>
-          <div class="campo"><img src="assets/images/local.svg" alt="" /><input class="entrada" id="cadastro-unidade" type="text" value="SENAI Paulo Ernesto Tolle" /></div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo">Quem você deseja conhecer?</h3>
-          <p class="pequeno cinza">Personalize a sintonia dos seus encontros.</p>
-          <div class="opcoes">
-            <div class="opcao ativa"><img src="assets/images/mulher.svg" alt="" /><span>Mulheres</span></div>
-            <div class="opcao"><img src="assets/images/homem.svg" alt="" /><span>Homens</span></div>
-            <div class="opcao"><img src="assets/images/nao-binario.svg" alt="" /><span>Não-binário</span></div>
-            <div class="opcao"><img src="assets/images/outro.svg" alt="" /><span>Outros</span></div>
-            <div class="opcao"><img src="assets/images/todos.svg" alt="" /><span>Todos</span></div>
-          </div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo">Seus Encantos &amp; Interesses</h3>
-          <p class="pequeno cinza">Escolha assuntos para conversas apaixonantes.</p>
-          <span class="campo-rotulo">Adicionar outro interesse</span>
-          <div class="campo"><img src="assets/images/edit.svg" alt="" /><input class="entrada" id="input-novo-hobby" type="text" placeholder="Ex.: Literatura, Jogos, Esportes" /></div>
-          <div class="chips" id="lista-hobbies-cadastro">
-            <span class="chip chip-rosa remover-chip">Pesca ✕</span>
-            <span class="chip chip-rosa remover-chip">Mecatrônica ✕</span>
-          </div>
-        </div>
-
-        <div class="card pergunta">
-          <h3 class="titulo">Suas Melhores Lembranças</h3>
-          <p class="pequeno cinza">Mostre seu sorriso autêntico e seus momentos favoritos.</p>
-          <div class="slot-foto" id="slot-foto-cadastro">
-            <div class="mais"><img src="assets/images/mais.svg" alt="" /></div>
-            <span>Adicionar foto</span><span class="cinza">Espaço 3</span>
-          </div>
+          <p class="pequeno cinza centralizado">Toque para adicionar ou alterar sua foto de perfil</p>
           <input id="input-foto-cadastro" type="file" accept="image/*" hidden />
         </div>
 
+        <div class="card pergunta">
+          <h3 class="titulo">Credenciais de Acesso</h3>
+          <span class="campo-rotulo">E-mail</span>
+          <div class="campo" id="wrap-email">
+            <img src="assets/images/email.svg" alt="" />
+            <input class="entrada" id="cadastro-email" type="email" placeholder="nome@exemplo.com" />
+          </div>
+          <p class="msg-erro" id="erro-email"></p>
+
+          <span class="campo-rotulo">Senha (mínimo 8 caracteres)</span>
+          <div class="campo" id="wrap-senha">
+            <img src="assets/images/cracha.svg" alt="" />
+            <input class="entrada" id="cadastro-senha" type="password" placeholder="Mínimo 8 caracteres" />
+            <button type="button" class="btn-mostrar-senha" id="btn-toggle-senha" title="Mostrar ou ocultar senha">👁️</button>
+          </div>
+          <p class="msg-erro" id="erro-senha"></p>
+        </div>
+
+        <div class="campos-exclusivos-cadastro">
+          <div class="card pergunta">
+            <h3 class="titulo">Como podemos te chamar?</h3>
+            <span class="campo" id="wrap-nome">
+              <input class="entrada" id="cadastro-nome" type="text" placeholder="Seu nome" />
+            </span>
+            <p class="msg-erro" id="erro-nome"></p>
+          </div>
+
+          <div class="card pergunta">
+            <h3 class="titulo">Quando você nasceu?</h3>
+            <p class="pequeno cinza">Você precisa ter entre 18 e 85 anos (1941 a 2008).</p>
+            <div class="data-campos" id="wrap-data">
+              <div class="campo"><span class="campo-rotulo">Dia</span><input class="entrada" id="cadastro-dia" type="text" placeholder="DD" maxlength="2" inputmode="numeric" /></div>
+              <div class="campo"><span class="campo-rotulo">Mês</span><input class="entrada" id="cadastro-mes" type="text" placeholder="MM" maxlength="2" inputmode="numeric" /></div>
+              <div class="campo"><span class="campo-rotulo">Ano</span><input class="entrada" id="cadastro-ano" type="text" placeholder="AAAA" maxlength="4" inputmode="numeric" /></div>
+            </div>
+            <p class="msg-erro" id="erro-data"></p>
+          </div>
+
+          <div class="card pergunta">
+            <h3 class="titulo">Qual é o seu gênero?</h3>
+            <div class="opcoes" id="opcoes-genero">
+              <div class="opcao ativa" data-genero="Homem"><img src="assets/images/homem.svg" alt="" /><span>Homem</span></div>
+              <div class="opcao" data-genero="Mulher"><img src="assets/images/mulher.svg" alt="" /><span>Mulher</span></div>
+              <div class="opcao" data-genero="Não-binário"><img src="assets/images/nao-binario.svg" alt="" /><span>Não-binário</span></div>
+              <div class="opcao" data-genero="Outro"><img src="assets/images/outro.svg" alt="" /><span>Outro</span></div>
+            </div>
+            <span class="campo-rotulo">Especifique seu gênero <span class="opcional flutua-direita">Obrigatório se "Outro"</span></span>
+            <div class="campo" id="wrap-genero-custom">
+              <input class="entrada" id="cadastro-genero-custom" type="text" placeholder="Ex.: Gênero fluido, Agênero, Transmasculino" />
+            </div>
+            <p class="msg-erro" id="erro-genero"></p>
+            <div class="linha-toggle"><img class="icone" src="assets/images/olho.svg" alt="" /><p class="texto">Mostrar gênero no meu perfil</p><span class="toggle ligado"><span class="bolinha"></span></span></div>
+          </div>
+
+          <div class="card pergunta">
+            <h3 class="titulo">Qual é a sua orientação sexual? <span class="opcional">Opcional</span></h3>
+            <div class="campo" id="wrap-sexualidade">
+              <input class="entrada" id="cadastro-sexualidade" type="text" placeholder="Ex.: Heterossexual, Lésbica, Gay, Bissexual, Pansexual, Assexual" />
+            </div>
+            <p class="msg-erro" id="erro-sexualidade"></p>
+          </div>
+
+          <div class="card pergunta">
+            <h3 class="titulo"><img class="icone" src="assets/images/maleta.svg" alt="" /> Vínculo Institucional</h3>
+            <span class="campo-rotulo">Sua Unidade / Campus SENAI</span>
+            <div class="campo" id="wrap-unidade"><img src="assets/images/local.svg" alt="" /><input class="entrada" id="cadastro-unidade" type="text" placeholder="Ex.: SENAI Paulo Ernesto Tolle" /></div>
+            <p class="msg-erro" id="erro-unidade"></p>
+          </div>
+
+          <div class="card pergunta">
+            <h3 class="titulo">Quem você deseja conhecer?</h3>
+            <div class="opcoes">
+              <div class="opcao ativa"><img src="assets/images/mulher.svg" alt="" /><span>Mulheres</span></div>
+              <div class="opcao"><img src="assets/images/homem.svg" alt="" /><span>Homens</span></div>
+              <div class="opcao"><img src="assets/images/todos.svg" alt="" /><span>Todos</span></div>
+            </div>
+          </div>
+
+          <div class="card pergunta">
+            <h3 class="titulo">Seus Encantos &amp; Interesses</h3>
+            <p class="pequeno cinza">Escolha um hobby existente e pressione Enter.</p>
+            <div class="campo" id="wrap-hobbies">
+              <img src="assets/images/edit.svg" alt="" />
+              <input class="entrada" id="input-novo-hobby" list="sugestoes-hobbies" type="text" placeholder="Ex.: Literatura, Jogos, Esportes, Música" />
+              <datalist id="sugestoes-hobbies"></datalist>
+            </div>
+            <p class="msg-erro" id="erro-hobbies"></p>
+            <div class="chips" id="lista-hobbies-cadastro">
+              <span class="chip chip-rosa remover-chip">Pesca ✕</span>
+              <span class="chip chip-rosa remover-chip">Mecatrônica ✕</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="msg-erro centralizado" id="erro-geral-cadastro"></p>
+
         <a class="botao-principal" id="btn-salvar-cadastro" href="#">
-          <span>Continuar</span>
+          <span id="texto-botao-cadastro">Cadastrar e Continuar</span>
           <img src="assets/images/seta_voltar.svg" alt="" style="transform:rotate(180deg);filter:brightness(0) invert(1)" />
         </a>
-        <p class="rodape-texto">Ao prosseguir, você concorda com nossos <a class="link-vermelho" data-destino="tela-termos" href="#">Termos de Uso</a> e confirma que leu nossa <a class="link-vermelho" data-destino="tela-termos" href="#">Política de Privacidade</a>.</p>
+        <p class="rodape-texto">Ao continuar, você concorda com nossos <a class="link-vermelho" data-destino="tela-termos" href="#">Termos de Uso</a>.</p>
       </section>
 
-      <!-- tela descobrir -->
       <section class="tela" id="tela-descobrir" data-topo="perfil">
         <nav class="filtros">
           <a class="chip" data-destino="tela-perfil" href="#"><img src="assets/images/filtro.svg" alt="" /><span>Unidade Santo Amaro · SENAI</span></a>
@@ -120,7 +146,7 @@
 
         <div class="card-perfil">
           <div class="foto-perfil">
-            <img class="foto" id="descobrir-foto" src="assets/images/shelby.jpg" alt="Shelby Wellinder" />
+            <img class="foto" id="descobrir-foto" src="" alt="Perfil" />
             <div class="info">
               <h3 class="nome" id="descobrir-nome"></h3>
               <div class="linha"><img class="icone" src="assets/images/maleta.svg" alt="" style="filter:brightness(0) invert(1)" /><span id="descobrir-profissao"></span></div>
@@ -134,33 +160,33 @@
         <nav class="acoes">
           <a class="acao" id="btn-voltar-perfil" href="#"><img src="assets/images/recarregar.svg" alt="Voltar" /></a>
           <a class="acao" id="btn-passar" href="#"><img src="assets/images/recusar.svg" alt="Passar" /></a>
-          <a class="acao" id="btn-superlike" href="#"><img src="assets/images/estrela.svg" alt="Super curtida" /></a>
           <a class="acao grande" id="btn-curtir" href="#"><img src="assets/images/coracao.svg" alt="Curtir" style="filter:brightness(0) invert(1)" /></a>
         </nav>
       </section>
 
-      <!-- tela mural -->
       <section class="tela" id="tela-mural" data-topo="perfil">
-        <div class="secao-rotulo"><h1 class="titulo-conversas">Correio Elegante</h1><span class="chip chip-rosa">Unidade Santo Amaro</span></div>
-        <form class="card" id="form-novo-recado">
-          <span class="campo-rotulo">Enviar um recado anônimo na unidade</span>
-          <div class="campo"><img src="assets/images/edit.svg" alt="" /><input class="entrada" id="input-recado-mural" type="text" placeholder="Ex.: Para a menina de moletom vermelho do bloco B..." /></div>
-          <div class="linha" style="justify-content:space-between"><span class="pequeno cinza">🕵️ Postagem anônima verificada</span><button class="botao-pequeno" type="submit">Enviar 💌</button></div>
-        </form>
-        <div class="lista-coluna" id="lista-recados-mural"></div>
+        <div class="secao-rotulo"><h1 class="titulo-conversas">Matches &amp; Curtidas</h1><span class="chip chip-rosa">Novas interações</span></div>
+
+        <div class="card secao-curtidas-recebidas">
+          <h3 class="titulo-pequeno-matches">Quem te deu Like ❤️ <span class="badge-contagem" id="badge-qtd-likes">3</span></h3>
+          <div class="carrossel-likes" id="carrossel-likes-recebidos"></div>
+        </div>
+
+        <div class="card secao-matches-recentes">
+          <h3 class="titulo-pequeno-matches">Novos Matches 🌟 <span class="badge-contagem" id="badge-qtd-matches">2</span></h3>
+          <div class="grid-matches" id="grid-matches-recentes"></div>
+        </div>
       </section>
 
-      <!-- tela conversas -->
       <section class="tela" id="tela-conversas" data-topo="perfil">
         <div class="secao-rotulo"><h1 class="titulo-conversas">Conversas</h1><p class="pequeno cinza" id="contador-nao-lidas">2 não lidas</p></div>
         <div class="lista-coluna" id="lista-conversas"></div>
       </section>
 
-      <!-- tela chat -->
       <section class="tela" id="tela-chat">
         <header class="topo">
           <a class="botao-voltar" data-destino="tela-conversas" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>
-          <img class="avatar-mini" id="chat-avatar" src="assets/images/mandy-perfil.svg" alt="Avatar" />
+          <img class="avatar-mini" id="chat-avatar" src="" alt="Avatar" />
           <div class="texto"><h2 id="chat-nome">Mandy Russel</h2><p class="online">Conectada agora</p></div>
           <img class="icone" src="assets/images/telefone.svg" alt="" /><img class="icone" src="assets/images/video.svg" alt="" /><img class="icone" src="assets/images/mais.svg" alt="" />
         </header>
@@ -171,11 +197,10 @@
         </form>
       </section>
 
-      <!-- tela perfil -->
       <section class="tela" id="tela-perfil" data-topo="editar">
         <header class="card perfil-topo sem-fundo">
           <div class="foto-perfil-grande">
-            <img class="foto" id="perfil-foto-principal" src="assets/images/jason.jpeg" alt="Jason Duval" />
+            <img class="foto" id="perfil-foto-principal" data-foto="jason" src="assets/images/jason.jpeg" alt="Jason" />
             <a class="camera" data-destino="tela-cadastro" href="#"><img src="assets/images/edit.svg" alt="" style="filter:brightness(0) invert(1)" /></a>
           </div>
           <h2 id="perfil-nome">Jason Duval, 26</h2>
@@ -184,12 +209,11 @@
         </header>
 
         <ul class="estatisticas">
-          <li class="estatistica" data-destino="tela-conversas">
+          <li class="estatistica" data-destino="tela-mural">
             <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="#b31217" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="#ffdad8" /></svg>
-            <span class="numero">42</span><span class="rotulo">Conexões</span>
+            <span class="numero" id="stat-conexoes">2</span><span class="rotulo">Conexões</span>
           </li>
-          <li class="estatistica"><img class="icone" src="assets/images/matches.svg" alt="" /><span class="numero" id="stat-curtidas">128</span><span class="rotulo">Curtidas</span></li>
-          <li class="estatistica"><img class="icone" src="assets/images/estrela.svg" alt="" /><span class="numero" id="stat-superlikes">8</span><span class="rotulo">Super Curtidas</span></li>
+          <li class="estatistica" data-destino="tela-mural"><img class="icone" src="assets/images/matches.svg" alt="" /><span class="numero" id="stat-curtidas">3</span><span class="rotulo">Curtidas</span></li>
         </ul>
 
         <ul class="card">
@@ -214,10 +238,9 @@
           <li class="linha" data-destino="tela-ajuda"><img class="icone" src="assets/images/olho.svg" alt="" /><div class="textos"><h3 class="nome">Central de Ajuda e Diretrizes</h3></div><span class="seta">›</span></li>
           <li class="linha" data-destino="tela-termos"><img class="icone" src="assets/images/cracha.svg" alt="" /><div class="textos"><h3 class="nome">Termos e Privacidade</h3></div><span class="seta">›</span></li>
         </ul>
-        <a class="botao-sair" data-destino="tela-cadastro" href="#"><span>Sair da conta</span></a>
+        <a class="botao-sair" id="btn-sair-conta" href="#"><span>Sair da conta</span></a>
       </section>
 
-      <!-- tela vínculo -->
       <section class="tela" id="tela-vinculo" data-titulo="Vínculo SENAI Verificado">
         <div class="card credencial">
           <div class="selo"><img src="assets/images/cracha.svg" alt="" /></div>
@@ -239,20 +262,17 @@
         <p class="link-central"><a data-destino="tela-ajuda" href="#">Precisa corrigir seus dados?</a></p>
       </section>
 
-      <!-- tela notificações -->
       <section class="tela" id="tela-notificacoes" data-titulo="Preferências de Notificação" data-subtitulo="Escolha como e quando quer receber novidades">
         <div class="lista-coluna" id="lista-notificacoes"></div>
         <p class="rodape-texto">Suas preferências são salvas automaticamente e podem ser ajustadas a qualquer momento.</p>
       </section>
 
-      <!-- tela bloquados -->
       <section class="tela" id="tela-bloqueados" data-titulo="Contatos Bloqueados">
         <div class="campo campo-pesquisa"><img src="assets/images/filtro.svg" alt="" /><input class="entrada" id="busca-bloqueados" type="search" placeholder="Pesquisar contatos da agenda ou bloqueados" /></div>
         <div class="aviso"><img class="icone" src="assets/images/olho.svg" alt="" /><span>Contatos bloqueados não podem ver seu perfil, encontrar você no Descobrir nem enviar mensagens.</span></div>
         <ul class="lista-coluna" id="lista-bloqueados"></ul>
       </section>
 
-      <!-- tela termos -->
       <section class="tela" id="tela-termos" data-titulo="Termos e Privacidade">
         <nav class="abas abas-termos">
           <a class="aba ativa" data-aba-alvo="conteudo-termos" href="#">Termos de Uso</a>
@@ -269,7 +289,6 @@
         </ul>
       </section>
 
-      <!-- tela ajuda -->
       <section class="tela" id="tela-ajuda" data-titulo="Central de Ajuda e Diretrizes" data-subtitulo="Cuidado, segurança e suporte para você">
         <div class="campo campo-pesquisa"><img src="assets/images/filtro.svg" alt="" /><input class="entrada" id="busca-ajuda" type="search" placeholder="Como podemos ajudar?" /></div>
         <div class="secao-titulo"><h2>Tópicos Populares</h2><span class="maiusculo vermelho">4 guias</span></div>
@@ -282,11 +301,33 @@
         </ul>
       </section>
 
-      <!-- menu inferior -->
+      <div class="modal-match-overlay" id="modal-match">
+        <div class="modal-match-conteudo">
+          <div class="confetes-animados">🎉 ✨ 💖 🌟 🎊</div>
+          <h1 class="animar-titulo">Deu Match!</h1>
+          <p class="sub-animacao">Você e <span id="nome-match-animacao">Mandy</span> se curtiram!</p>
+
+          <div class="circulos-match">
+            <div class="circulo-avatar-match usuario-foto">
+              <img id="match-foto-usuario" src="" alt="Você" />
+            </div>
+            <div class="coracao-pulsante">💖</div>
+            <div class="circulo-avatar-match par-foto">
+              <img id="match-foto-par" src="" alt="Match" />
+            </div>
+          </div>
+
+          <p class="texto-match-mensagem">Por que não puxar assunto agora?</p>
+
+          <button class="botao-principal" id="btn-match-conversar">Mandar Mensagem 💬</button>
+          <button class="botao-sair" id="btn-match-continuar">Continuar Descobrindo</button>
+        </div>
+      </div>
+
       <nav class="menu-inferior" id="menu-inferior" style="display:none">
         <ul>
           <li><a data-destino="tela-descobrir" data-aba="tela-descobrir" href="#"><img src="assets/images/descobrir.svg" alt="" /><span>Descobrir</span></a></li>
-          <li><a data-destino="tela-mural" data-aba="tela-mural" href="#"><svg class="icone-menu-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg><span>Mural</span></a></li>
+          <li><a data-destino="tela-mural" data-aba="tela-mural" href="#"><svg class="icone-menu-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg><span>Matches</span></a></li>
           <li><a data-destino="tela-conversas" data-aba="tela-conversas" href="#"><img src="assets/images/conversas.svg" alt="" /><span>Conversas</span></a></li>
           <li><a data-destino="tela-perfil" data-aba="tela-perfil" href="#"><img src="assets/images/perfil1.svg" alt="" /><span>Perfil</span></a></li>
         </ul>

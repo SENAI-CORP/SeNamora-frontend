@@ -1,15 +1,13 @@
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-
 $$('.tela[data-topo]').forEach(t => {
   const tipo = t.dataset.topo;
-  const dir = tipo === 'perfil'
-    ? '<a data-destino="tela-perfil" href="#"><img class="avatar-mini" src="assets/images/perfil.svg" alt="Perfil" /></a>'
-    : tipo === 'editar'
-      ? '<a data-destino="tela-cadastro" href="#"><img class="icone" src="assets/images/edit.svg" alt="Editar" /></a>'
-      : '';
-  t.insertAdjacentHTML('afterbegin', `<header class="topo topo-logo"><img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" />${dir}</header>`);
+  if (tipo === 'perfil') {
+    t.insertAdjacentHTML('afterbegin', `<header class="topo topo-logo"><img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" /><a data-destino="tela-perfil" href="#"><img class="avatar-mini header-perfil-img" data-foto="jason" src="assets/images/perfil.svg" alt="Perfil" /></a></header>`);
+  } else if (tipo === 'editar') {
+    t.insertAdjacentHTML('afterbegin', `<header class="topo topo-logo"><img class="logo" src="assets/images/logo_senamora.svg" alt="SeNamora" /><a data-destino="tela-cadastro" href="#"><img class="icone" src="assets/images/edit.svg" alt="Editar" /></a></header>`);
+  }
 });
 
 $$('.tela[data-titulo]').forEach(t => {
@@ -17,18 +15,22 @@ $$('.tela[data-titulo]').forEach(t => {
   t.insertAdjacentHTML('afterbegin', `<header class="topo"><a class="botao-voltar" data-destino="tela-perfil" href="#"><img src="assets/images/seta_voltar.svg" alt="Voltar" /></a>${sub}</header>`);
 });
 
-
 const perfis = [
-  { nome: 'Shelby Wellinder, 25', profissao: 'Projetista Industrial', curso: 'SENAI Paulo Ernesto Tolle • Mecatrônica', local: 'Na mesma unidade · Santo Amaro, SP', foto: 'shelby', tags: ['Praia', 'Impressão 3D', 'Viagens', 'Música'] },
-  { nome: 'Lucia Caminos, 24', profissao: 'Desenvolvedora Web', curso: 'SENAI Suíço-Brasileiro • Análise de Sistemas', local: 'A 1 km de você · Santo Amaro, SP', foto: 'lucia', tags: ['Pôr do sol', 'Programação', 'Praia', 'Café'] },
-  { nome: 'Hannah Miller, 23', profissao: 'Técnica em Automação', curso: 'SENAI Santo Amaro • Eletroeletrônica', local: 'A 2 km de você · Santo Amaro, SP', foto: 'hannah', tags: ['Robótica', 'Séries', 'Trilhas', 'Culinária'] },
-  { nome: 'Mandy Russel, 26', profissao: 'Empresária', curso: 'SENAI Informática • Comunicação Visual', local: 'A 3 km de você · Santo Amaro, SP', foto: 'mandy', tags: ['Vinho', 'Fotografia', 'Praia', 'Cachorros'] }
+  { id: 'shelby', nome: 'Shelby Wellinder, 25', profissao: 'Projetista Industrial', curso: 'SENAI Paulo Ernesto Tolle • Mecatrônica', local: 'Na mesma unidade · Santo Amaro, SP', foto: 'shelby', tags: ['Praia', 'Impressão 3D', 'Viagens', 'Música'] },
+  { id: 'lucia', nome: 'Lucia Caminos, 24', profissao: 'Desenvolvedora Web', curso: 'SENAI Suíço-Brasileiro • Análise de Sistemas', local: 'A 1 km de você · Santo Amaro, SP', foto: 'lucia', tags: ['Pôr do sol', 'Programação', 'Praia', 'Café'] },
+  { id: 'hannah', nome: 'Hannah Miller, 23', profissao: 'Técnica em Automação', curso: 'SENAI Santo Amaro • Eletroeletrônica', local: 'A 2 km de você · Santo Amaro, SP', foto: 'hannah', tags: ['Robótica', 'Séries', 'Trilhas', 'Culinária'] },
+  { id: 'mandy', nome: 'Mandy Russel, 26', profissao: 'Empresária', curso: 'SENAI Informática • Comunicação Visual', local: 'A 3 km de você · Santo Amaro, SP', foto: 'mandy', tags: ['Vinho', 'Fotografia', 'Praia', 'Cachorros'] }
 ];
 
-const recados = [
-  { tag: '💌 Correio • Bloco C', chip: 'chip-vermelho', tempo: 'Há 12 min', texto: 'Para o rapaz de Mecatrônica que estava apresentando o braço robótico hoje: seu sorriso ganhou a mostra inteira.', autor: 'Admiradora Secreta', likes: 14 },
-  { tag: '☕ Cantina', chip: 'chip-rosa', tempo: 'Há 1 hora', texto: 'A menina de Comunicação Visual que pegou o último pão de queijo às 19h15: te devo um café na próxima semana!', autor: 'Anônimo de Informática', likes: 23 },
-  { tag: '📚 Biblioteca', chip: '', tempo: 'Ontem', texto: 'Quem emprestou a caneta azul na sala de estudos ontem à noite, me manda um oi aqui no aplicativo!', autor: 'Estudante da Noite', likes: 9 }
+const likesRecebidos = [
+  { id: 'lucia', nome: 'Lucia, 24', foto: 'lucia' },
+  { id: 'hannah', nome: 'Hannah, 23', foto: 'hannah' },
+  { id: 'shelby', nome: 'Shelby, 25', foto: 'shelby' }
+];
+
+const matchesIniciais = [
+  { id: 'mandy', nome: 'Mandy, 26', foto: 'mandy-perfil' },
+  { id: 'lucia', nome: 'Lucia, 24', foto: 'lucia' }
 ];
 
 const conversas = [
@@ -51,8 +53,11 @@ const chats = {
 };
 
 const notificacoes = [
-  ['Conexões e mensagens', 'coracao.svg', [['matches.svg', 'Novas Conexões', 'Quando houver interesse mútuo', 1], ['conversas.svg', 'Novas Mensagens', 'Respostas e novos convites na conversa', 1], ['coracao.svg', 'Curtidas Recebidas', 'Saiba quem demonstrou interesse', 1], ['estrela.svg', 'Super Curtidas', 'Alertas especiais de destaque', 1]]],
-  ['Comunidade SENAI', 'email.svg', [['local.svg', 'Recados no Correio Elegante', 'Novas menções e recados na sua unidade', 1, 1], ['email.svg', 'Resumo semanal por e-mail', 'Destaques da sua semana no Senamora', 0, 1]]]
+  ['Conexões e mensagens', 'coracao.svg', [
+    ['matches.svg', 'Novas Conexões', 'Quando houver interesse mútuo', 1],
+    ['conversas.svg', 'Novas Mensagens', 'Respostas e novos convites na conversa', 1],
+    ['coracao.svg', 'Curtidas Recebidas', 'Saiba quem demonstrou interesse', 1]
+  ]]
 ];
 
 const bloqueados = [['LO', 'Lucas Oliveira', '+55 (11) 98765-4321'], ['MC', 'Mariana Costa', '+55 (11) 98374-4332'], ['RS', 'Rafael Santos', '+55 (11) 93424-5432', 1]];
@@ -64,17 +69,77 @@ const guias = [
   ['recusar.svg', 'Denunciar comportamento inadequado', 'Proteção imediata e sigilosa', 'Abra o perfil ou conversa do usuário e selecione Denunciar ou Bloquear.']
 ];
 
+const hobbiesExistentes = [
+  'Pesca', 'Mecatrônica', 'Música', 'Jogos', 'Games', 'Futebol', 'Leitura', 'Literatura',
+  'Cinema', 'Filmes', 'Séries', 'Viagens', 'Fotografia', 'Academia', 'Musculação',
+  'Robótica', 'Programação', 'Culinária', 'Gastronomia', 'Praia', 'Café', 'Arte',
+  'Dança', 'Desenho', 'Pintura', 'Trilhas', 'Acampamento', 'Esportes', 'Tecnologia',
+  'Design', 'Design Gráfico', 'Automação', 'Eletrônica', 'Mecânica', 'Carros', 'Motos',
+  'Animais', 'Cachorros', 'Gatos', 'Moda', 'Teatro', 'Yoga', 'Corrida', 'Natação',
+  'Ciclismo', 'Basquete', 'Vôlei', 'Tênis', 'Skate', 'Surf', 'Xadrez', 'Impressão 3D',
+  'Vinho', 'Churrasco', 'Astronomia', 'História', 'Idiomas', 'Violão', 'Guitarra', 'Piano'
+];
+
+$('#sugestoes-hobbies').innerHTML = hobbiesExistentes.map(h => `<option value="${h}">`).join('');
+
+const avatarReserva = (nome) => {
+  const letra = (nome || 'S')[0].toUpperCase();
+  return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="%23ffdad8"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="84" font-weight="bold" fill="%23b31217">${letra}</text></svg>`;
+};
 
 function fotoSegura(img, base) {
+  if (!img || !base) return;
   const exts = ['jpg', 'jpeg', 'png', 'svg'];
   let i = 0;
-  img.onerror = () => (++i < exts.length ? img.src = `assets/images/${base}.${exts[i]}` : img.onerror = null);
+  img.onerror = () => {
+    i++;
+    if (i < exts.length) {
+      img.src = `assets/images/${base}.${exts[i]}`;
+    } else {
+      img.onerror = null;
+      img.src = avatarReserva(base);
+    }
+  };
   img.src = `assets/images/${base}.jpg`;
 }
 
-const cardRecado = r => `<div class="card card-recado"><div class="linha" style="justify-content:space-between"><span class="chip ${r.chip}">${r.tag}</span><span class="pequeno cinza">${r.tempo}</span></div><p class="texto-recado">"${r.texto}"</p><div class="linha" style="justify-content:space-between"><span class="pequeno cinza">De: ${r.autor}</span><a class="chip chip-rosa btn-curtir-recado" href="#">❤️ <span>${r.likes}</span></a></div></div>`;
+function atualizarContadoresReais() {
+  const qtdLikes = likesRecebidos.length;
+  const qtdMatches = matchesIniciais.length;
+  $('#badge-qtd-likes').textContent = qtdLikes;
+  $('#badge-qtd-matches').textContent = qtdMatches;
+  $('#stat-curtidas').textContent = qtdLikes;
+  $('#stat-conexoes').textContent = qtdMatches;
+}
 
-$('#lista-recados-mural').innerHTML = recados.map(cardRecado).join('');
+function renderLikesRecebidos() {
+  $('#carrossel-likes-recebidos').innerHTML = likesRecebidos.map(l => `
+    <div class="item-like-perfil" data-perfil-like="${l.id}">
+      <div class="foto-like-borrada">
+        <img data-foto="${l.foto}" alt="${l.nome}" />
+        <span class="icone-like-badge">❤️</span>
+      </div>
+      <span>${l.nome}</span>
+    </div>`).join('');
+  $$('#carrossel-likes-recebidos img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
+  atualizarContadoresReais();
+}
+renderLikesRecebidos();
+
+function renderMatches() {
+  $('#grid-matches-recentes').innerHTML = matchesIniciais.map(m => `
+    <div class="item-match-recente" data-destino="tela-conversas">
+      <div class="foto-match">
+        <img data-foto="${m.foto}" alt="${m.nome}" />
+        <span class="badge-estrela">🌟</span>
+      </div>
+      <span>${m.nome}</span>
+    </div>`).join('');
+  $$('#grid-matches-recentes img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
+  atualizarContadoresReais();
+}
+renderMatches();
+
 $('#lista-conversas').innerHTML = conversas.map(c => `<a class="conversa" data-chat-id="${c.id}" data-chat-nome="${c.nome}" data-chat-foto="${c.foto}" href="#"><div class="foto"><img data-foto="${c.foto}" alt="${c.nome}" /><span class="status ${c.nova ? 'nova' : ''}"></span></div><div class="corpo"><div class="linha-topo"><h3 class="nome">${c.nome}</h3><span class="hora ${c.nova ? 'nova' : ''}">${c.hora}</span></div><p class="mensagem ${c.nova ? 'nova' : ''}">${c.msg}</p></div>${c.nova ? '<span class="ponto"></span>' : ''}</a>`).join('');
 $$('img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
 
@@ -82,9 +147,23 @@ $('#lista-notificacoes').innerHTML = notificacoes.map(([g, ic, itens]) => `<div 
 $('#lista-bloqueados').innerHTML = bloqueados.map(([ini, n, tel, off]) => `<li class="linha linha-card item-bloqueado"><span class="iniciais ${off ? 'apagado' : ''}">${ini}</span><div class="textos"><h3 class="nome">${n}</h3><p class="desc pequeno">${tel}</p></div><a class="botao-pequeno btn-desbloquear" href="#">Desbloquear</a></li>`).join('');
 $('#lista-guias').innerHTML = guias.map(([ic, t, d, r, off]) => `<li class="guia"><div class="linha"><div class="icone-redondo ${off ? 'apagado' : ''}"><img src="assets/images/${ic}" alt="" /></div><div class="textos"><h3 class="nome">${t}</h3><p class="desc">${d}</p></div><span>⌄</span></div><p class="resposta-guia pequeno cinza">${r}</p></li>`).join('');
 
-// 4. Navegação, Descobrir e Chat
 const abas = { 'tela-descobrir': 'tela-descobrir', 'tela-mural': 'tela-mural', 'tela-conversas': 'tela-conversas', 'tela-chat': 'tela-conversas', 'tela-perfil': 'tela-perfil', 'tela-vinculo': 'tela-perfil', 'tela-notificacoes': 'tela-perfil', 'tela-bloqueados': 'tela-perfil', 'tela-termos': 'tela-perfil', 'tela-ajuda': 'tela-perfil' };
-let idxPerfil = 0, chatId = 'mandy';
+let idxPerfil = 0, chatId = 'mandy', modoLogin = false;
+let fotoPerfilUsuario = '';
+
+const STORAGE_KEY = 'senamora_contas_cadastradas';
+function obterContas() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+function salvarConta(conta) {
+  const contas = obterContas().filter(c => c.email.toLowerCase() !== conta.email.toLowerCase());
+  contas.push(conta);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(contas));
+}
 
 function abrirTela(id) {
   $$('.tela').forEach(t => t.classList.remove('tela-ativa'));
@@ -121,14 +200,164 @@ function renderChat() {
   }
 }
 
-// 5. Eventos
+function dispararAnimacaoMatch(nomeMatch, fotoMatch) {
+  $('#nome-match-animacao').textContent = nomeMatch.split(',')[0];
+  const imgUser = $('#match-foto-usuario');
+  if (fotoPerfilUsuario) {
+    imgUser.src = fotoPerfilUsuario;
+  } else {
+    fotoSegura(imgUser, 'jason');
+  }
+  fotoSegura($('#match-foto-par'), fotoMatch);
+  $('#modal-match').classList.add('ativo');
+}
+
+const generosValidos = ['homem', 'mulher', 'nao-binario', 'não-binário', 'genero fluido', 'gênero fluido', 'agenero', 'agênero', 'trans', 'transgenero', 'transgênero', 'homem trans', 'mulher trans', 'transmasculino', 'transfeminina', 'bigenero', 'bigênero', 'queer', 'intersexo'];
+const sexualidadesValidas = ['heterossexual', 'hetero', 'hétero', 'homossexual', 'gay', 'lesbica', 'lésbica', 'bissexual', 'bi', 'pansexual', 'pan', 'assexual', 'ace', 'demissexual', 'demi', 'queer', 'arromantico', 'arromântico', 'polissexual', 'omnissexual', 'fluida', 'fluido'];
+
+function normalizarTexto(txt) {
+  return txt.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function encontrarHobbyExistente(texto) {
+  const norm = normalizarTexto(texto);
+  return hobbiesExistentes.find(h => normalizarTexto(h) === norm) || null;
+}
+
+function setErro(wrapId, erroId, mensagem) {
+  const wrap = $(wrapId);
+  const erro = $(erroId);
+  if (mensagem) {
+    wrap?.classList.add('campo-invalido');
+    if (erro) { erro.textContent = mensagem; erro.classList.add('visivel'); }
+    return false;
+  } else {
+    wrap?.classList.remove('campo-invalido');
+    if (erro) { erro.textContent = ''; erro.classList.remove('visivel'); }
+    return true;
+  }
+}
+
+function aplicarDadosContaNaInterface(conta) {
+  $('#perfil-nome').textContent = `${conta.nome}, ${conta.idade}`;
+  $('#vinculo-nome').textContent = conta.nome;
+  $('#vinculo-unidade').textContent = `${conta.unidade} - Santo Amaro`;
+  $('#perfil-campus').textContent = `SENAI • Aluno (${conta.unidade})`;
+  $('#perfil-email').textContent = conta.email;
+  if (conta.foto) {
+    fotoPerfilUsuario = conta.foto;
+    $('#perfil-foto-principal').src = conta.foto;
+    $$('.header-perfil-img').forEach(img => img.src = conta.foto);
+  }
+}
+
+function validarFormulario() {
+  let valido = true;
+  $('#erro-geral-cadastro').classList.remove('visivel');
+
+  const email = $('#cadastro-email').value.trim();
+  const senha = $('#cadastro-senha').value;
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  if (!regexEmail.test(email)) {
+    valido = setErro('#wrap-email', '#erro-email', 'Digite um e-mail válido (ex.: nome@senaisp.edu.br).');
+  } else {
+    setErro('#wrap-email', '#erro-email', '');
+  }
+
+  if (senha.length < 8) {
+    valido = setErro('#wrap-senha', '#erro-senha', `A senha deve ter no mínimo 8 caracteres (atual: ${senha.length}).`);
+  } else {
+    setErro('#wrap-senha', '#erro-senha', '');
+  }
+
+  if (modoLogin) {
+    if (!valido) return false;
+    const contas = obterContas();
+    const contaEncontrada = contas.find(c => c.email.toLowerCase() === email.toLowerCase());
+
+    if (!contaEncontrada) {
+      setErro('#wrap-email', '#erro-email', 'Este e-mail não está cadastrado. Crie uma conta primeiro.');
+      return false;
+    }
+    if (contaEncontrada.senha !== senha) {
+      setErro('#wrap-senha', '#erro-senha', 'Senha incorreta para este e-mail.');
+      return false;
+    }
+
+    aplicarDadosContaNaInterface(contaEncontrada);
+    return true;
+  }
+
+  const nome = $('#cadastro-nome').value.trim();
+  if (nome.length < 2 || !/^[A-Za-zÀ-ÿ\s]+$/.test(nome)) {
+    valido = setErro('#wrap-nome', '#erro-nome', 'Digite um nome válido (apenas letras, mínimo 2 caracteres).');
+  } else {
+    setErro('#wrap-nome', '#erro-nome', '');
+  }
+
+  const dia = parseInt($('#cadastro-dia').value, 10);
+  const mes = parseInt($('#cadastro-mes').value, 10);
+  const ano = parseInt($('#cadastro-ano').value, 10);
+  const dataTeste = new Date(ano, mes - 1, dia);
+  const dataValida = dia >= 1 && dia <= 31 && mes >= 1 && mes <= 12 && ano >= 1941 && ano <= 2008 &&
+    dataTeste.getFullYear() === ano && dataTeste.getMonth() === mes - 1 && dataTeste.getDate() === dia;
+
+  if (!dataValida) {
+    valido = setErro('#wrap-data', '#erro-data', 'Data inválida. Insira uma data real com ano entre 1941 e 2008 (mínimo 18 anos).');
+  } else {
+    setErro('#wrap-data', '#erro-data', '');
+  }
+
+  const opcaoGenero = $('#opcoes-genero .opcao.ativa')?.dataset.genero || '';
+  const generoCustom = $('#cadastro-genero-custom').value.trim();
+  if (opcaoGenero === 'Outro' && !generoCustom) {
+    valido = setErro('#wrap-genero-custom', '#erro-genero', 'Como você selecionou "Outro", informe um gênero válido.');
+  } else if (generoCustom && !generosValidos.some(g => normalizarTexto(g) === normalizarTexto(generoCustom))) {
+    valido = setErro('#wrap-genero-custom', '#erro-genero', 'Gênero inválido. Exemplos: Gênero fluido, Agênero, Transmasculino.');
+  } else {
+    setErro('#wrap-genero-custom', '#erro-genero', '');
+  }
+
+  const sexualidade = $('#cadastro-sexualidade').value.trim();
+  if (sexualidade && !sexualidadesValidas.some(s => normalizarTexto(s) === normalizarTexto(sexualidade))) {
+    valido = setErro('#wrap-sexualidade', '#erro-sexualidade', 'Orientação sexual inválida. Exemplos: Heterossexual, Gay, Lésbica, Bissexual, Pansexual, Assexual.');
+  } else {
+    setErro('#wrap-sexualidade', '#erro-sexualidade', '');
+  }
+
+  const unidade = $('#cadastro-unidade').value.trim();
+  if (unidade.length < 4) {
+    valido = setErro('#wrap-unidade', '#erro-unidade', 'Informe o nome da sua unidade ou campus SENAI.');
+  } else {
+    setErro('#wrap-unidade', '#erro-unidade', '');
+  }
+
+  const chipsHobbies = $$('#lista-hobbies-cadastro .remover-chip');
+  const textoPendenteHobby = $('#input-novo-hobby').value.trim();
+  if (textoPendenteHobby) {
+    valido = setErro('#wrap-hobbies', '#erro-hobbies', 'Pressione Enter para confirmar o interesse ou apague o texto digitado.');
+  } else if (chipsHobbies.length === 0) {
+    valido = setErro('#wrap-hobbies', '#erro-hobbies', 'Adicione pelo menos 1 interesse válido da lista.');
+  } else {
+    setErro('#wrap-hobbies', '#erro-hobbies', '');
+  }
+
+  if (!valido) {
+    const geral = $('#erro-geral-cadastro');
+    geral.textContent = 'Corrija os campos destacados em vermelho antes de continuar.';
+    geral.classList.add('visivel');
+  }
+
+  return valido;
+}
+
 document.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('[data-destino]')) { e.preventDefault(); return abrirTela(t.closest('[data-destino]').dataset.destino); }
   if (t.closest('.toggle')) return t.closest('.toggle').classList.toggle('ligado');
   if (t.closest('.opcao')) { const o = t.closest('.opcao'); $$('.opcao', o.parentElement).forEach(x => x.classList.remove('ativa')); return o.classList.add('ativa'); }
   if (t.closest('.remover-chip')) return t.closest('.remover-chip').remove();
-  if (t.closest('.btn-curtir-recado')) { e.preventDefault(); const b = t.closest('.btn-curtir-recado'), s = $('span', b), on = b.classList.toggle('curtido'); b.classList.toggle('chip-vermelho', on); return s.textContent = +s.textContent + (on ? 1 : -1); }
   if (t.closest('.btn-deletar-msg')) { chats[chatId].splice(+t.closest('.btn-deletar-msg').dataset.msgIndex, 1); return renderChat(); }
   if (t.closest('.conversa')) {
     e.preventDefault();
@@ -153,19 +382,89 @@ document.addEventListener('click', e => {
     return $('#conteudo-privacidade').style.display = a.dataset.abaAlvo === 'conteudo-privacidade' ? 'flex' : 'none';
   }
   if (t.closest('.guia')) { const r = $('.resposta-guia', t.closest('.guia')); r.style.display = r.style.display === 'block' ? 'none' : 'block'; }
+  if (t.closest('.item-like-perfil')) {
+    const pId = t.closest('.item-like-perfil').dataset.perfilLike;
+    const p = perfis.find(x => x.id === pId);
+    if (p) {
+      if (!matchesIniciais.some(m => m.id === p.id)) {
+        matchesIniciais.unshift({ id: p.id, nome: p.nome, foto: p.foto });
+        renderMatches();
+      }
+      dispararAnimacaoMatch(p.nome, p.foto);
+    }
+  }
 });
+
+$('#btn-toggle-senha').onclick = () => {
+  const inputSenha = $('#cadastro-senha');
+  const mostrando = inputSenha.type === 'text';
+  inputSenha.type = mostrando ? 'password' : 'text';
+  $('#btn-toggle-senha').textContent = mostrando ? '👁️' : '🙈';
+};
+
+function alternarModoAutenticacao(forcarLogin = null) {
+  modoLogin = forcarLogin !== null ? forcarLogin : !modoLogin;
+  $$('.msg-erro').forEach(el => el.classList.remove('visivel'));
+  $$('.campo-invalido').forEach(el => el.classList.remove('campo-invalido'));
+  $('#titulo-cadastro-principal').textContent = modoLogin ? 'Faça seu Login' : 'Crie sua Conta';
+  $('#texto-modo-login').textContent = modoLogin ? 'Criar nova conta' : 'Já tem conta? Entrar';
+  $('#texto-botao-cadastro').textContent = modoLogin ? 'Entrar agora' : 'Cadastrar e Continuar';
+  $('.campos-exclusivos-cadastro').style.display = modoLogin ? 'none' : 'block';
+  $('.secao-foto-cadastro').style.display = modoLogin ? 'none' : 'flex';
+}
+
+$('#toggle-modo-login').onclick = (e) => {
+  e.preventDefault();
+  alternarModoAutenticacao();
+};
+
+$('#btn-sair-conta').onclick = (e) => {
+  e.preventDefault();
+  $('#cadastro-senha').value = '';
+  alternarModoAutenticacao(true);
+  abrirTela('tela-cadastro');
+};
+
+$('#preview-foto-cadastro').onclick = () => $('#input-foto-cadastro').click();
+$('#input-foto-cadastro').onchange = (e) => {
+  const arq = e.target.files[0];
+  if (!arq) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    fotoPerfilUsuario = ev.target.result;
+    $('#img-preview-cadastro').src = ev.target.result;
+    $('#perfil-foto-principal').src = ev.target.result;
+    $$('.header-perfil-img').forEach(img => img.src = ev.target.result);
+  };
+  r.readAsDataURL(arq);
+};
+
+$('#btn-curtir').onclick = e => {
+  e.preventDefault();
+  const pAtual = perfis[idxPerfil];
+  const deuLikeEmMim = likesRecebidos.some(l => l.id === pAtual.id);
+
+  if (deuLikeEmMim) {
+    if (!matchesIniciais.some(m => m.id === pAtual.id)) {
+      matchesIniciais.unshift({ id: pAtual.id, nome: pAtual.nome, foto: pAtual.foto });
+      renderMatches();
+    }
+    dispararAnimacaoMatch(pAtual.nome, pAtual.foto);
+  } else {
+    $('#btn-passar').click();
+  }
+};
 
 $('#btn-passar').onclick = e => { e.preventDefault(); idxPerfil = (idxPerfil + 1) % perfis.length; renderPerfil(); };
 $('#btn-voltar-perfil').onclick = e => { e.preventDefault(); idxPerfil = (idxPerfil - 1 + perfis.length) % perfis.length; renderPerfil(); };
-$('#btn-curtir').onclick = e => { e.preventDefault(); $('#stat-curtidas').textContent = +$('#stat-curtidas').textContent + 1; $('#btn-passar').click(); };
-$('#btn-superlike').onclick = e => { e.preventDefault(); $('#stat-superlikes').textContent = +$('#stat-superlikes').textContent + 1; $('#btn-passar').click(); };
 
-$('#form-novo-recado').onsubmit = e => {
-  e.preventDefault();
-  const i = $('#input-recado-mural');
-  if (!i.value.trim()) return;
-  $('#lista-recados-mural').insertAdjacentHTML('afterbegin', cardRecado({ tag: '💌 Novo Recado', chip: 'chip-vermelho', tempo: 'Agora', texto: i.value.trim(), autor: 'Anônimo SENAI', likes: 1 }));
-  i.value = '';
+$('#btn-match-conversar').onclick = () => {
+  $('#modal-match').classList.remove('ativo');
+  abrirTela('tela-conversas');
+};
+$('#btn-match-continuar').onclick = () => {
+  $('#modal-match').classList.remove('ativo');
+  $('#btn-passar').click();
 };
 
 $('#form-chat').onsubmit = e => {
@@ -178,23 +477,29 @@ $('#form-chat').onsubmit = e => {
 };
 
 $('#input-novo-hobby').onkeydown = e => {
-  if (e.key === 'Enter' && e.target.value.trim()) {
+  if (e.key === 'Enter') {
     e.preventDefault();
-    $('#lista-hobbies-cadastro').insertAdjacentHTML('beforeend', `<span class="chip chip-rosa remover-chip">${e.target.value.trim()} ✕</span>`);
+    const valor = e.target.value.trim();
+    if (!valor) return;
+
+    const hobbyOficial = encontrarHobbyExistente(valor);
+    if (!hobbyOficial) {
+      setErro('#wrap-hobbies', '#erro-hobbies', 'Hobby não encontrado. Escolha uma opção existente (ex.: Música, Jogos, Futebol, Leitura, Pesca).');
+      return;
+    }
+
+    const jaExiste = $$('#lista-hobbies-cadastro .remover-chip').some(
+      chip => normalizarTexto(chip.textContent.replace('✕', '')) === normalizarTexto(hobbyOficial)
+    );
+    if (jaExiste) {
+      setErro('#wrap-hobbies', '#erro-hobbies', 'Este interesse já foi adicionado.');
+      return;
+    }
+
+    setErro('#wrap-hobbies', '#erro-hobbies', '');
+    $('#lista-hobbies-cadastro').insertAdjacentHTML('beforeend', `<span class="chip chip-rosa remover-chip">${hobbyOficial} ✕</span>`);
     e.target.value = '';
   }
-};
-
-$('#slot-foto-cadastro').onclick = () => $('#input-foto-cadastro').click();
-$('#input-foto-cadastro').onchange = e => {
-  const arq = e.target.files[0];
-  if (!arq) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    $('#slot-foto-cadastro').innerHTML = `<img src="${ev.target.result}" alt="Foto" style="width:100%;height:300px;object-fit:cover;border-radius:16px" />`;
-    $('#perfil-foto-principal').src = ev.target.result;
-  };
-  r.readAsDataURL(arq);
 };
 
 $('#busca-bloqueados').oninput = e => $$('.item-bloqueado').forEach(el => el.style.display = el.textContent.toLowerCase().includes(e.target.value.toLowerCase()) ? 'flex' : 'none');
@@ -203,13 +508,20 @@ $('#btn-atualizar-comprovante').onclick = e => { e.preventDefault(); alert('Comp
 
 $('#btn-salvar-cadastro').onclick = e => {
   e.preventDefault();
-  const nome = $('#cadastro-nome').value.trim() || 'Jason Duval';
-  const idade = 2026 - (parseInt($('#cadastro-ano').value, 10) || 2000);
-  const un = $('#cadastro-unidade').value.trim() || 'SENAI Paulo Ernesto Tolle';
-  $('#perfil-nome').textContent = `${nome}, ${idade}`;
-  $('#vinculo-nome').textContent = nome;
-  $('#vinculo-unidade').textContent = `${un} - Santo Amaro`;
-  $('#perfil-campus').textContent = `SENAI • Aluno (${un})`;
-  $('#perfil-email').textContent = $('#cadastro-email').value.trim() || 'jason@senaisp.edu.br';
+  if (!validarFormulario()) return;
+
+  if (!modoLogin) {
+    const novaConta = {
+      email: $('#cadastro-email').value.trim(),
+      senha: $('#cadastro-senha').value,
+      nome: $('#cadastro-nome').value.trim(),
+      idade: 2026 - parseInt($('#cadastro-ano').value, 10),
+      unidade: $('#cadastro-unidade').value.trim(),
+      foto: fotoPerfilUsuario
+    };
+    salvarConta(novaConta);
+    aplicarDadosContaNaInterface(novaConta);
+  }
+
   abrirTela('tela-descobrir');
 };
