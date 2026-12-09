@@ -28,29 +28,9 @@ const likesRecebidos = [
   { id: 'shelby', nome: 'Shelby, 25', foto: 'shelby' }
 ];
 
-const matchesIniciais = [
-  { id: 'mandy', nome: 'Mandy, 26', foto: 'mandy-perfil' },
-  { id: 'lucia', nome: 'Lucia, 24', foto: 'lucia' }
-];
-
-const conversas = [
-  { id: 'lucia', nome: 'Lucia Caminos', foto: 'lucia', hora: '14:28', msg: 'Vamos sair para ver o pôr do sol na praia?', nova: true },
-  { id: 'mandy', nome: 'Mandy Russel', foto: 'mandy-perfil', hora: '14:35', msg: 'Eu conheço um bom lugar em Vice City; inclusive, fui hoje de manhã!', nova: true },
-  { id: 'shelby', nome: 'Shelby Wellinder', foto: 'shelby', hora: 'Ontem', msg: 'Foi incrível conversar com você! Boa noite ✨', nova: false },
-  { id: 'hannah', nome: 'Hannah Miller', foto: 'hannah', hora: 'Terça', msg: 'Você: Perfeito, combinado então!', nova: false }
-];
-
-const chats = {
-  lucia: [{ tipo: 'recebido', texto: 'Oi! Tudo bem? Vi que você também estuda no SENAI 😊', hora: '14:25' }, { tipo: 'recebido', texto: 'Vamos sair para ver o pôr do sol na praia?', hora: '14:28' }],
-  mandy: [
-    { tipo: 'recebido', texto: 'Oi! Te achei muito lindo e vi que um dos seus interesses é pescar! Eu também gosto muito. Em quais lugares você pesca? 😊', hora: '14:28' },
-    { tipo: 'enviado', texto: 'Oi, Mandy! Sim! Sou completamente apaixonado por pesca. Eu pesco por Vice City mesmo, e você?', hora: '14:30' },
-    { tipo: 'recebido', texto: 'Eu conheço um bom lugar em Vice City; inclusive, fui hoje de manhã!', hora: '14:32' },
-    { tipo: 'enviado', texto: 'Nossa, que lugar lindo! Já me diga onde fica. Pegou algum dos grandes?', hora: '14:35' }
-  ],
-  shelby: [{ tipo: 'recebido', texto: 'Foi incrível conversar com você! Boa noite ✨', hora: 'Ontem' }],
-  hannah: [{ tipo: 'enviado', texto: 'Perfeito, combinado então!', hora: 'Terça' }]
-};
+const matchesIniciais = [];
+const conversas = [];
+const chats = {};
 
 const notificacoes = [
   ['Conexões e mensagens', 'coracao.svg', [
@@ -81,6 +61,57 @@ const hobbiesExistentes = [
 ];
 
 $('#sugestoes-hobbies').innerHTML = hobbiesExistentes.map(h => `<option value="${h}">`).join('');
+
+const respostasBot = {
+  lucia: {
+    saudacao: ['Oi! Tudo ótimo por aqui, e com você? 😊', 'Oi! Que bom que você mandou mensagem!'],
+    convite: ['Com certeza! Adoraria ir ver o pôr do sol ou tomar um café depois da aula.', 'Bora sim! Qual dia fica melhor para você lá no SENAI?'],
+    curso: ['Eu faço Análise de Sistemas no Suíço-Brasileiro! E você, curte a área de tecnologia?', 'Tô finalizando um projeto web essa semana, mas sempre arrumo tempo pra conversar 😄'],
+    elogio: ['Awn, obrigada! Você também parece ser muito legal 😊', 'Assim eu fico sem graça! Haha obrigada!'],
+    padrao: ['Que legal! Me conta mais sobre isso 😊', 'Sério? Achei super interessante!', 'Com certeza! O que mais você gosta de fazer no tempo livre?']
+  },
+  mandy: {
+    saudacao: ['Oi! Tudo certo por aí? Estava pensando em ir pescar hoje!', 'Ei! Que bom falar com você 😊'],
+    convite: ['Top demais! Conheço um píer ótimo, vai ser incrível.', 'Fechado! Me avisa que horas você sai da aula pra gente combinar.'],
+    curso: ['Comunicação Visual toma um tempão, mas eu amo! Como estão suas aulas de Mecatrônica?', 'Sempre bom conhecer gente dedicada do SENAI!'],
+    elogio: ['Obrigada! Você tem ótimo gosto, hein 😉', 'Haha obrigada! Você também chamou minha atenção no app.'],
+    padrao: ['Nossa, sério?! Conta essa história direito!', 'Adorei saber disso! Você costuma fazer isso nos fins de semana?', 'Haha concordo totalmente com você!']
+  },
+  shelby: {
+    saudacao: ['Oi! Tudo bem? Acabei de sair do laboratório de Mecatrônica!', 'Olá! Tudo certo com você? ✨'],
+    convite: ['Adoraria! Podemos tomar um café na cantina ou dar uma volta.', 'Super topo! Só me avisar o horário.'],
+    curso: ['Somos da mesma unidade então! Qual bloco você costuma ficar?', 'Tava mexendo na impressora 3D hoje mais cedo, ficou muito bom!'],
+    elogio: ['Muito obrigada! Você é muito gentil ✨', 'Obrigada! Curti muito o seu perfil também.'],
+    padrao: ['Interessante! Nunca tinha pensado por esse lado.', 'Que demais! Também curto muito isso.', 'Me conta mais, quero saber!']
+  },
+  hannah: {
+    saudacao: ['Oi! Tudo bem por aí? 😊', 'E aí! Que bom que chamou!'],
+    convite: ['Bora! Adoro sair pra conversar e distrair a cabeça.', 'Com certeza! Vai ser muito legal.'],
+    curso: ['Automação é uma loucura, mas eu adoro! Você curte robótica também?', 'A semana no SENAI foi corrida, mas agora tô livre pra conversar!'],
+    elogio: ['Obrigada!! Fiquei feliz com o elogio 😊', 'Valeu! Você parece ser uma pessoa incrível.'],
+    padrao: ['Haha verdade! Concordo com você.', 'Que bacana! E o que você gosta de fazer nas férias?', 'Nossa, que legal! Me fala mais sobre isso.']
+  }
+};
+
+function gerarRespostaBot(perfilId, mensagemUsuario) {
+  const texto = mensagemUsuario.toLowerCase();
+  const banco = respostasBot[perfilId] || respostasBot.mandy;
+  const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+
+  if (/\b(oi|ola|olá|eai|e aí|tudo bem|bom dia|boa tarde|boa noite)\b/.test(texto)) {
+    return sortear(banco.saudacao);
+  }
+  if (/\b(sair|encontrar|cafe|café|praia|cinema|vamos|bora|marcar|combinar)\b/.test(texto)) {
+    return sortear(banco.convite);
+  }
+  if (/\b(senai|curso|aula|mecatronica|mecatrônica|estuda|trabalha|projeto|bloco)\b/.test(texto)) {
+    return sortear(banco.curso);
+  }
+  if (/\b(linda|bonita|gata|legal|incrivel|incrível|adorei|gostei)\b/.test(texto)) {
+    return sortear(banco.elogio);
+  }
+  return sortear(banco.padrao);
+}
 
 const avatarReserva = (nome) => {
   const letra = (nome || 'S')[0].toUpperCase();
@@ -127,20 +158,42 @@ function renderLikesRecebidos() {
 renderLikesRecebidos();
 
 function renderMatches() {
-  $('#grid-matches-recentes').innerHTML = matchesIniciais.map(m => `
-    <div class="item-match-recente" data-destino="tela-conversas">
-      <div class="foto-match">
-        <img data-foto="${m.foto}" alt="${m.nome}" />
-        <span class="badge-estrela">🌟</span>
-      </div>
-      <span>${m.nome}</span>
-    </div>`).join('');
-  $$('#grid-matches-recentes img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
+  const grid = $('#grid-matches-recentes');
+  if (matchesIniciais.length === 0) {
+    grid.style.display = 'block';
+    grid.innerHTML = '<p class="pequeno cinza centralizado" style="padding:12px 0">Nenhum match ainda. Curta alguém no Descobrir!</p>';
+  } else {
+    grid.style.display = 'grid';
+    grid.innerHTML = matchesIniciais.map(m => `
+      <div class="item-match-recente" data-abrir-match-chat="${m.id}">
+        <div class="foto-match">
+          <img data-foto="${m.foto}" alt="${m.nome}" />
+          <span class="badge-estrela">🌟</span>
+        </div>
+        <span>${m.nome}</span>
+      </div>`).join('');
+    $$('#grid-matches-recentes img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
+  }
   atualizarContadoresReais();
 }
 renderMatches();
 
-$('#lista-conversas').innerHTML = conversas.map(c => `<a class="conversa" data-chat-id="${c.id}" data-chat-nome="${c.nome}" data-chat-foto="${c.foto}" href="#"><div class="foto"><img data-foto="${c.foto}" alt="${c.nome}" /><span class="status ${c.nova ? 'nova' : ''}"></span></div><div class="corpo"><div class="linha-topo"><h3 class="nome">${c.nome}</h3><span class="hora ${c.nova ? 'nova' : ''}">${c.hora}</span></div><p class="mensagem ${c.nova ? 'nova' : ''}">${c.msg}</p></div>${c.nova ? '<span class="ponto"></span>' : ''}</a>`).join('');
+function renderListaConversas() {
+  const lista = $('#lista-conversas');
+  if (conversas.length === 0) {
+    lista.innerHTML = '<div class="card sem-fundo"><p class="pequeno cinza centralizado" style="padding:32px 16px">Você ainda não tem conversas. Dê um match para liberar o chat!</p></div>';
+    $('#contador-nao-lidas').textContent = '0 conversas';
+    return;
+  }
+
+  lista.innerHTML = conversas.map(c => `<a class="conversa" data-chat-id="${c.id}" data-chat-nome="${c.nome}" data-chat-foto="${c.foto}" href="#"><div class="foto"><img data-foto="${c.foto}" alt="${c.nome}" /><span class="status ${c.nova ? 'nova' : ''}"></span></div><div class="corpo"><div class="linha-topo"><h3 class="nome">${c.nome}</h3><span class="hora ${c.nova ? 'nova' : ''}">${c.hora}</span></div><p class="mensagem ${c.nova ? 'nova' : ''}">${c.msg}</p></div>${c.nova ? '<span class="ponto"></span>' : ''}</a>`).join('');
+  $$('#lista-conversas img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
+
+  const n = conversas.filter(c => c.nova).length;
+  $('#contador-nao-lidas').textContent = n ? `${n} novo${n > 1 ? 's' : ''} match${n > 1 ? 'es' : ''}` : 'Todas lidas';
+}
+renderListaConversas();
+
 $$('img[data-foto]').forEach(img => fotoSegura(img, img.dataset.foto));
 
 $('#lista-notificacoes').innerHTML = notificacoes.map(([g, ic, itens]) => `<div class="secao-rotulo"><span class="maiusculo">${g}</span><img class="icone" src="assets/images/${ic}" alt="" /></div>` + itens.map(([i, t, d, on, off]) => `<div class="item-notificacao"><div class="icone-redondo ${off ? 'apagado' : ''}"><img src="assets/images/${i}" alt="" /></div><div class="textos"><h3 class="nome">${t}</h3><p class="desc">${d}</p></div><span class="toggle ${on ? 'ligado' : ''}"><span class="bolinha"></span></span></div>`).join('')).join('');
@@ -148,7 +201,7 @@ $('#lista-bloqueados').innerHTML = bloqueados.map(([ini, n, tel, off]) => `<li c
 $('#lista-guias').innerHTML = guias.map(([ic, t, d, r, off]) => `<li class="guia"><div class="linha"><div class="icone-redondo ${off ? 'apagado' : ''}"><img src="assets/images/${ic}" alt="" /></div><div class="textos"><h3 class="nome">${t}</h3><p class="desc">${d}</p></div><span>⌄</span></div><p class="resposta-guia pequeno cinza">${r}</p></li>`).join('');
 
 const abas = { 'tela-descobrir': 'tela-descobrir', 'tela-mural': 'tela-mural', 'tela-conversas': 'tela-conversas', 'tela-chat': 'tela-conversas', 'tela-perfil': 'tela-perfil', 'tela-vinculo': 'tela-perfil', 'tela-notificacoes': 'tela-perfil', 'tela-bloqueados': 'tela-perfil', 'tela-termos': 'tela-perfil', 'tela-ajuda': 'tela-perfil' };
-let idxPerfil = 0, chatId = 'mandy', modoLogin = false;
+let idxPerfil = 0, chatId = null, ultimoMatchId = null, modoLogin = false;
 let fotoPerfilUsuario = '';
 
 const STORAGE_KEY = 'senamora_contas_cadastradas';
@@ -190,25 +243,59 @@ renderPerfil();
 
 function renderChat() {
   const box = $('#chat-mensagens'), msgs = chats[chatId] || [];
-  box.innerHTML = '<span class="chat-data">Hoje</span>' + (msgs.length ? msgs.map((m, i) => `<div class="msg-grupo ${m.tipo}"><div class="balao-linha"><p class="balao ${m.tipo}">${m.texto}</p><button class="btn-deletar-msg" type="button" data-msg-index="${i}">✕</button></div><span class="hora-chat ${m.tipo === 'enviado' ? 'direita' : ''}">${m.hora}${m.tipo === 'enviado' ? ' ✓✓' : ''}</span></div>`).join('') : '<p class="pequeno cinza" style="text-align:center;padding:24px 0">Nenhuma mensagem nesta conversa.</p>');
+  box.innerHTML = '<span class="chat-data">Hoje</span>' + (msgs.length ? msgs.map((m, i) => `<div class="msg-grupo ${m.tipo}"><div class="balao-linha"><p class="balao ${m.tipo}">${m.texto}</p><button class="btn-deletar-msg" type="button" data-msg-index="${i}">✕</button></div><span class="hora-chat ${m.tipo === 'enviado' ? 'direita' : ''}">${m.hora}${m.tipo === 'enviado' ? ' ✓✓' : ''}</span></div>`).join('') : '<p class="pequeno cinza" style="text-align:center;padding:24px 0">Nenhuma mensagem ainda. Diga oi! 👋</p>');
   box.scrollTop = box.scrollHeight;
-  const card = $(`.conversa[data-chat-id="${chatId}"]`);
-  if (card) {
+  const conv = conversas.find(c => c.id === chatId);
+  if (conv) {
     const ult = msgs[msgs.length - 1];
-    $('.mensagem', card).textContent = ult ? (ult.tipo === 'enviado' ? `Você: ${ult.texto}` : ult.texto) : 'Nenhuma mensagem';
-    $('.hora', card).textContent = ult ? ult.hora : '';
+    conv.msg = ult ? (ult.tipo === 'enviado' ? `Você: ${ult.texto}` : ult.texto) : 'Vocês deram match! Mande um oi 👋';
+    conv.hora = ult ? ult.hora : 'Agora';
+    renderListaConversas();
   }
 }
 
-function dispararAnimacaoMatch(nomeMatch, fotoMatch) {
-  $('#nome-match-animacao').textContent = nomeMatch.split(',')[0];
+function abrirConversaPorId(id) {
+  const conv = conversas.find(c => c.id === id);
+  if (!conv) return;
+  chatId = conv.id;
+  conv.nova = false;
+  $('#chat-nome').textContent = conv.nome;
+  fotoSegura($('#chat-avatar'), conv.foto);
+  renderListaConversas();
+  renderChat();
+  abrirTela('tela-chat');
+}
+
+function registrarMatchELiberarChat(perfil) {
+  ultimoMatchId = perfil.id;
+  if (!matchesIniciais.some(m => m.id === perfil.id)) {
+    matchesIniciais.unshift({ id: perfil.id, nome: perfil.nome, foto: perfil.foto });
+    renderMatches();
+  }
+  if (!conversas.some(c => c.id === perfil.id)) {
+    conversas.unshift({
+      id: perfil.id,
+      nome: perfil.nome.split(',')[0],
+      foto: perfil.foto,
+      hora: 'Agora',
+      msg: 'Vocês deram match! Mande um oi 👋',
+      nova: true
+    });
+    chats[perfil.id] = [];
+    renderListaConversas();
+  }
+}
+
+function dispararAnimacaoMatch(perfil) {
+  registrarMatchELiberarChat(perfil);
+  $('#nome-match-animacao').textContent = perfil.nome.split(',')[0];
   const imgUser = $('#match-foto-usuario');
   if (fotoPerfilUsuario) {
     imgUser.src = fotoPerfilUsuario;
   } else {
     fotoSegura(imgUser, 'jason');
   }
-  fotoSegura($('#match-foto-par'), fotoMatch);
+  fotoSegura($('#match-foto-par'), perfil.foto);
   $('#modal-match').classList.add('ativo');
 }
 
@@ -361,16 +448,11 @@ document.addEventListener('click', e => {
   if (t.closest('.btn-deletar-msg')) { chats[chatId].splice(+t.closest('.btn-deletar-msg').dataset.msgIndex, 1); return renderChat(); }
   if (t.closest('.conversa')) {
     e.preventDefault();
-    const c = t.closest('.conversa');
-    chatId = c.dataset.chatId;
-    $('#chat-nome').textContent = c.dataset.chatNome;
-    fotoSegura($('#chat-avatar'), c.dataset.chatFoto);
-    $$('.nova', c).forEach(x => x.classList.remove('nova'));
-    $('.ponto', c)?.remove();
-    const n = $$('#lista-conversas .mensagem.nova').length;
-    $('#contador-nao-lidas').textContent = n ? `${n} não lida${n > 1 ? 's' : ''}` : 'Todas lidas';
-    renderChat();
-    return abrirTela('tela-chat');
+    return abrirConversaPorId(t.closest('.conversa').dataset.chatId);
+  }
+  if (t.closest('[data-abrir-match-chat]')) {
+    e.preventDefault();
+    return abrirConversaPorId(t.closest('[data-abrir-match-chat]').dataset.abrirMatchChat);
   }
   if (t.closest('.btn-desbloquear')) { e.preventDefault(); t.closest('.item-bloqueado').remove(); const r = $$('.item-bloqueado').length; return $('#resumo-bloqueados').textContent = r ? `${r} contato${r > 1 ? 's' : ''} da agenda ocultos` : 'Nenhum contato bloqueado'; }
   if (t.closest('.abas-termos .aba')) {
@@ -385,13 +467,7 @@ document.addEventListener('click', e => {
   if (t.closest('.item-like-perfil')) {
     const pId = t.closest('.item-like-perfil').dataset.perfilLike;
     const p = perfis.find(x => x.id === pId);
-    if (p) {
-      if (!matchesIniciais.some(m => m.id === p.id)) {
-        matchesIniciais.unshift({ id: p.id, nome: p.nome, foto: p.foto });
-        renderMatches();
-      }
-      dispararAnimacaoMatch(p.nome, p.foto);
-    }
+    if (p) dispararAnimacaoMatch(p);
   }
 });
 
@@ -445,11 +521,7 @@ $('#btn-curtir').onclick = e => {
   const deuLikeEmMim = likesRecebidos.some(l => l.id === pAtual.id);
 
   if (deuLikeEmMim) {
-    if (!matchesIniciais.some(m => m.id === pAtual.id)) {
-      matchesIniciais.unshift({ id: pAtual.id, nome: pAtual.nome, foto: pAtual.foto });
-      renderMatches();
-    }
-    dispararAnimacaoMatch(pAtual.nome, pAtual.foto);
+    dispararAnimacaoMatch(pAtual);
   } else {
     $('#btn-passar').click();
   }
@@ -460,7 +532,11 @@ $('#btn-voltar-perfil').onclick = e => { e.preventDefault(); idxPerfil = (idxPer
 
 $('#btn-match-conversar').onclick = () => {
   $('#modal-match').classList.remove('ativo');
-  abrirTela('tela-conversas');
+  if (ultimoMatchId) {
+    abrirConversaPorId(ultimoMatchId);
+  } else {
+    abrirTela('tela-conversas');
+  }
 };
 $('#btn-match-continuar').onclick = () => {
   $('#modal-match').classList.remove('ativo');
@@ -469,11 +545,29 @@ $('#btn-match-continuar').onclick = () => {
 
 $('#form-chat').onsubmit = e => {
   e.preventDefault();
+  if (!chatId) return;
   const i = $('#input-mensagem');
-  if (!i.value.trim()) return;
-  chats[chatId].push({ tipo: 'enviado', texto: i.value.trim(), hora: new Date().toTimeString().slice(0, 5) });
+  const textoEnviado = i.value.trim();
+  if (!textoEnviado) return;
+
+  const horaAtual = new Date().toTimeString().slice(0, 5);
+  const conversaAtualId = chatId;
+
+  chats[conversaAtualId].push({ tipo: 'enviado', texto: textoEnviado, hora: horaAtual });
   i.value = '';
   renderChat();
+
+  const statusEl = $('#tela-chat .online');
+  if (statusEl) statusEl.textContent = 'Digitando...';
+
+  setTimeout(() => {
+    const resposta = gerarRespostaBot(conversaAtualId, textoEnviado);
+    const horaResposta = new Date().toTimeString().slice(0, 5);
+    chats[conversaAtualId].push({ tipo: 'recebido', texto: resposta, hora: horaResposta });
+
+    if (statusEl) statusEl.textContent = 'Conectada agora';
+    if (chatId === conversaAtualId) renderChat();
+  }, 1200);
 };
 
 $('#input-novo-hobby').onkeydown = e => {
